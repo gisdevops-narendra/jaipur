@@ -253,8 +253,14 @@
     }
     .detail-highlight.hidden { display: none; }
     .detail-highlight .dh-icon { flex-shrink: 0; font-size: 0.9rem; margin-top: 1px; }
-    .view-map-btn {
+    .detail-actions {
+      display: flex;
+      gap: 8px;
       margin-top: 12px;
+    }
+    .view-map-btn {
+      margin-top: 0;
+      flex: 1;
       width: 100%;
       border: none;
       background: var(--accent);
@@ -267,6 +273,22 @@
       cursor: pointer;
     }
     .view-map-btn:active { background: var(--accent-strong); }
+    .wiki-btn {
+      margin-top: 0;
+      flex: 1;
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--accent-strong);
+      font-weight: 500;
+      font-size: 0.85rem;
+      padding: 11px 0;
+      border-radius: 40px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .wiki-btn:active { background: var(--accent-soft); }
+    .wiki-btn.hidden { display: none; }
 
     .day-content.hidden { display: none; }
 
@@ -625,6 +647,8 @@
       cursor: pointer;
     }
     .sheet-maps-btn:active { background: var(--accent); color: #fff; }
+    .sheet-wiki-btn { margin-left: 6px; }
+    .sheet-wiki-btn.hidden { display: none; }
     .sheet-close {
       flex-shrink: 0;
       width: 26px;
@@ -1006,7 +1030,10 @@
           <span class="dh-icon">✨</span>
           <span id="detailHighlightText"></span>
         </div>
-        <button class="view-map-btn" id="viewOnMapBtn" type="button">🗺️ View on map</button>
+        <div class="detail-actions">
+          <button class="view-map-btn" id="viewOnMapBtn" type="button">🗺️ View on map</button>
+          <button class="wiki-btn hidden" id="wikiBtn" type="button">📖 More on Wikipedia</button>
+        </div>
       </div>
 
       <div id="day1" class="day-content" role="tabpanel" aria-labelledby="dayTabBtn1">
@@ -1035,6 +1062,7 @@
           <div class="sheet-time" id="sheetTime">—</div>
           <div class="sheet-desc" id="sheetDesc"></div>
           <button class="sheet-maps-btn" id="sheetMapsBtn" type="button" data-query="">📍 Open in Google Maps</button>
+          <button class="sheet-maps-btn sheet-wiki-btn hidden" id="sheetWikiBtn" type="button" data-url="">📖 Wikipedia</button>
         </div>
         <button class="sheet-close" id="closeSheet" type="button" aria-label="Close">✕</button>
       </div>
@@ -1135,6 +1163,7 @@
       { id: 'galta', name: 'Galta Ji Temple', day: 2, time: '8:00 AM', lat: 26.915, lng: 75.833,
         desc: 'Ancient Hindu temple with sacred springs and kunds, set in a rocky gorge.',
         highlight: 'Nicknamed the "Monkey Temple" for its resident troops of langurs and macaques — its natural spring-fed kunds are said to have never run dry, even in drought years.',
+        wiki: 'https://en.wikipedia.org/wiki/Galtaji',
         fee: 0,
         imgs: [
           'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Galta_Ji_Mandir_%2814-07-2022%29_img_04.jpg/960px-Galta_Ji_Mandir_%2814-07-2022%29_img_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
@@ -1157,6 +1186,7 @@
       { id: 'amer', name: 'Amer Fort', day: 2, time: '10:00 AM', lat: 26.985, lng: 75.851,
         desc: 'Majestic hilltop fort with mirror palace, artistic Hindu style, and elephant rides.',
         highlight: 'Its Sheesh Mahal (Mirror Palace) is famous for turning a single candle flame into a thousand reflected stars — a 16th-century engineering trick using thousands of tiny convex mirrors.',
+        wiki: 'https://en.wikipedia.org/wiki/Amber_Fort',
         fee: 100,
         imgs: [
           'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/13249-Jaipur_%2849213786686%29.jpg/960px-13249-Jaipur_%2849213786686%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
@@ -1179,6 +1209,7 @@
       { id: 'jal', name: 'Jal Mahal', day: 2, time: '1:45 PM', lat: 26.95, lng: 75.836,
         desc: 'Palace floating in Man Sagar Lake, offering a stunning reflection.',
         highlight: 'Only its top storey shows above the waterline — four more floors lie submerged, deliberately built that way so the palace could survive the lake\'s seasonal flooding.',
+        wiki: 'https://en.wikipedia.org/wiki/Jal_Mahal',
         fee: 0,
         imgs: [
           'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/20191218_Jal_Mahal_Palace_in_Jaipur_1429_9234.jpg/960px-20191218_Jal_Mahal_Palace_in_Jaipur_1429_9234.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
@@ -1190,6 +1221,7 @@
       { id: 'jaigarh', name: 'Jaigarh Fort', day: 2, time: '2:45 PM', lat: 26.984, lng: 75.863,
         desc: 'Rugged fort with the world\'s largest cannon on wheels, overlooking Amer.',
         highlight: 'Home to Jaivana, the largest cannon on wheels ever cast — it was test-fired only once, the shot reportedly landing over 35 km away.',
+        wiki: 'https://en.wikipedia.org/wiki/Jaigarh_Fort',
         fee: 35,
         imgs: [
           'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/20191218_Fort_Jaigarh_w_Jaipurze_1552_9338.jpg/960px-20191218_Fort_Jaigarh_w_Jaipurze_1552_9338.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
@@ -1201,6 +1233,7 @@
       { id: 'nahargarh', name: 'Nahargarh Fort', day: 2, time: '5:00 PM', lat: 26.931, lng: 75.821,
         desc: 'Sunset viewpoint with sweeping city views and historic royal retreat.',
         highlight: 'Its name means "abode of tigers" — legend says construction walls kept collapsing until the fort was named after a restless spirit and appeased with prayers.',
+        wiki: 'https://en.wikipedia.org/wiki/Nahargarh_Fort',
         fee: 50,
         imgs: [
           'https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Nahargarh_007.jpg/960px-Nahargarh_007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
@@ -1213,6 +1246,7 @@
       { id: 'hawa', name: 'Hawa Mahal', day: 3, time: '9:00 AM', lat: 26.924, lng: 75.826,
         desc: 'Palace of Winds, a five-story pink sandstone facade with 953 windows.',
         highlight: 'Built with 953 tiny latticed windows so royal women could watch street processions below without ever being seen from outside — an architectural solution to purdah, centuries before privacy screens.',
+        wiki: 'https://en.wikipedia.org/wiki/Hawa_Mahal',
         fee: 50,
         imgs: [
           'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/2013-Jaipur-Hawa-Mahal-104.JPG/960px-2013-Jaipur-Hawa-Mahal-104.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
@@ -1224,6 +1258,7 @@
       { id: 'citypalace', name: 'City Palace', day: 3, time: '10:30 AM', lat: 26.926, lng: 75.823,
         desc: 'Royal residence with courtyards, gardens, and a museum of royal artefacts.',
         highlight: 'Part of it is still a private royal residence today — the Jaipur royal family lives in a section of the palace, making it one of the few Indian palaces that\'s museum and home at once.',
+        wiki: 'https://en.wikipedia.org/wiki/City_Palace,_Jaipur',
         fee: 300,
         imgs: [
           'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/A_facade_in_City_Palace_complex%2C_Jaipur.jpg/960px-A_facade_in_City_Palace_complex%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
@@ -1235,6 +1270,7 @@
       { id: 'jantar', name: 'Jantar Mantar', day: 3, time: '12:15 PM', lat: 26.925, lng: 75.824,
         desc: 'UNESCO-listed astronomical observatory with massive stone instruments.',
         highlight: 'Its Samrat Yantra is the world\'s largest stone sundial, accurate to within about two seconds — built in 1734 with no electronics at all, just geometry and scale.',
+        wiki: 'https://en.wikipedia.org/wiki/Jantar_Mantar,_Jaipur',
         fee: 50,
         imgs: [
           'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/20191218_Jantar_Mantar%2C_Jaipur_0908_8989.jpg/960px-20191218_Jantar_Mantar%2C_Jaipur_0908_8989.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
@@ -1246,6 +1282,7 @@
       { id: 'albert', name: 'Albert Hall Museum', day: 3, time: '2:00 PM', lat: 26.911, lng: 75.82,
         desc: 'Rajasthan\'s oldest museum with Indo-Saracenic architecture and rich collections.',
         highlight: 'Its most talked-about exhibit is a genuine 2,000-year-old Egyptian mummy — one of only a handful on display anywhere in India.',
+        wiki: 'https://en.wikipedia.org/wiki/Albert_Hall_Museum',
         fee: 40,
         imgs: [
           'https://upload.wikimedia.org/wikipedia/commons/7/76/Albert_Hall_%28inside%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled',
@@ -1710,6 +1747,7 @@
     const detailTrack = document.getElementById('detailTrack');
     const carouselDots = document.getElementById('carouselDots');
     const carouselCount = document.getElementById('carouselCount');
+    const wikiBtn = document.getElementById('wikiBtn');
 
     const mapSheet = document.getElementById('mapSheet');
     const sheetImg = document.getElementById('sheetImg');
@@ -1717,6 +1755,7 @@
     const sheetTime = document.getElementById('sheetTime');
     const sheetDesc = document.getElementById('sheetDesc');
     const sheetMapsBtn = document.getElementById('sheetMapsBtn');
+    const sheetWikiBtn = document.getElementById('sheetWikiBtn');
 
     function renderCarousel(loc) {
       const imgs = loc.imgs;
@@ -1747,6 +1786,12 @@
       } else {
         detailHighlight.classList.add('hidden');
       }
+      if (loc.wiki) {
+        wikiBtn.dataset.url = loc.wiki;
+        wikiBtn.classList.remove('hidden');
+      } else {
+        wikiBtn.classList.add('hidden');
+      }
       renderCarousel(loc);
     }
 
@@ -1757,6 +1802,12 @@
       sheetImg.src = loc.imgs[0];
       sheetImg.alt = loc.name;
       sheetMapsBtn.dataset.query = `${loc.lat},${loc.lng}`;
+      if (loc.wiki) {
+        sheetWikiBtn.dataset.url = loc.wiki;
+        sheetWikiBtn.classList.remove('hidden');
+      } else {
+        sheetWikiBtn.classList.add('hidden');
+      }
       mapSheet.classList.remove('hidden');
     }
 
@@ -1764,6 +1815,16 @@
       if (!this.dataset.query) return;
       const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(this.dataset.query)}`;
       window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    wikiBtn.addEventListener('click', function() {
+      if (!this.dataset.url) return;
+      window.open(this.dataset.url, '_blank', 'noopener,noreferrer');
+    });
+
+    sheetWikiBtn.addEventListener('click', function() {
+      if (!this.dataset.url) return;
+      window.open(this.dataset.url, '_blank', 'noopener,noreferrer');
     });
 
     sheetImg.addEventListener('click', function() {
