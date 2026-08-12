@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3efe9" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Jaipur Trip" />
+  <title>Ahmedabad ⇄ Jaipur Trip · 28–31 Aug 2026</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="preconnect" href="https://upload.wikimedia.org" />
+  <link rel="preconnect" href="https://a.tile.openstreetmap.org" />
+  <!-- Leaflet CSS (JS loaded at end of body so it doesn't block first paint) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --bg: #f3efe9;
+      --surface: #ffffff;
+      --surface-alt: #f7f3ef;
+      --surface-soft: #f4f0ea;
+      --border: #ece6df;
+      --text: #1e1c1a;
+      --text-dim: #6b6259;
+      --text-soft: #5d534a;
+      --accent: #9f7e66;
+      --accent-strong: #7a5c46;
+      --accent-soft: #e3dbd2;
+      --safe-t: env(safe-area-inset-top, 0px);
+      --safe-b: env(safe-area-inset-bottom, 0px);
+      --nav-h: 64px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; overscroll-behavior-y: none; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--surface);
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0,0,0,0.06);
+    }
+
+    /* ——— app credit footer ——— */
+    .app-credit {
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      padding: 18px 0 4px 0;
+    }
+    .app-credit strong {
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    /* ——— header ——— */
+    .app-header {
+      flex: 0 0 auto;
+      padding: calc(12px + var(--safe-t)) 16px 8px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      z-index: 5;
+    }
+    .app-header h1 {
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .day-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-soft);
+      border-radius: 60px;
+      padding: 4px;
+    }
+    .day-tab {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 10px 4px;
+      font-weight: 500;
+      font-size: 0.88rem;
+      border-radius: 40px;
+      cursor: pointer;
+      color: var(--text-dim);
+      font-family: inherit;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .day-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .day-tab:active:not(.active) { background: #e6dfd6; }
+    .day-tabs.three .day-tab { font-size: 0.7rem; padding: 9px 2px; }
+
+    .day-heading {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 2px 0 10px 4px;
+    }
+
+    /* ——— view stack ——— */
+    .view-stack {
+      flex: 1 1 auto;
+      min-height: 0;
+      position: relative;
+    }
+    .view {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .view.hidden { display: none; }
+
+    /* --- list view --- */
+    #listView { overflow-y: auto; padding: 14px 14px 24px 14px; -webkit-overflow-scrolling: touch; }
+
+    .detail-card {
+      background: var(--surface-alt);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .detail-card .head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 10px;
+    }
+    .detail-card .head h2 {
+      font-weight: 600;
+      font-size: 1.05rem;
+      min-width: 0;
+    }
+    .detail-card .time-badge {
+      font-size: 0.72rem;
+      background: var(--accent-soft);
+      padding: 3px 12px;
+      border-radius: 40px;
+      color: #3f3831;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .carousel {
+      position: relative;
+      margin: 10px 0 8px 0;
+    }
+    .carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      border-radius: 14px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .carousel-track img {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      scroll-snap-align: start;
+      background: #ded7cf;
+    }
+    .carousel-track img:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+    .carousel-count {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 20px;
+      pointer-events: none;
+    }
+    .carousel-expand {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      font-size: 0.85rem;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 7px;
+    }
+    .carousel-dots .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d9d0c8;
+      transition: width 0.15s, border-radius 0.15s;
+    }
+    .carousel-dots .dot.active {
+      background: var(--accent);
+      width: 16px;
+      border-radius: 4px;
+    }
+    .detail-card .detail-desc {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--text-soft);
+    }
+    .detail-highlight {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: #3f3831;
+    }
+    .detail-highlight.hidden { display: none; }
+    .detail-highlight .dh-icon { flex-shrink: 0; font-size: 0.9rem; margin-top: 1px; }
+    .view-map-btn {
+      margin-top: 12px;
+      width: 100%;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 500;
+      font-size: 0.85rem;
+      padding: 11px 0;
+      border-radius: 40px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .view-map-btn:active { background: var(--accent-strong); }
+
+    .day-content.hidden { display: none; }
+
+    .location-item {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px 8px 8px;
+      margin: 4px 0;
+      border-radius: 60px;
+      background: var(--surface);
+      border: 1px solid transparent;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      min-height: 60px;
+    }
+    .location-item:active { background: var(--surface-soft); }
+    .location-item.highlight {
+      background: #ebe3da;
+      border-color: #b7a79a;
+    }
+    .location-item .badge {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: #3f3831;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .location-item .thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 30px;
+      object-fit: cover;
+      background: #dad1c7;
+      flex-shrink: 0;
+      border: 1px solid #d4c9bd;
+    }
+    .location-item .info { flex: 1; min-width: 0; }
+    .location-item .info .name {
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 3px 8px;
+    }
+    .location-item .info .time { font-size: 0.7rem; color: var(--text-dim); font-weight: 400; }
+    .location-item .info .desc {
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 1px;
+    }
+
+    .meal-item {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      align-items: center;
+      padding: 8px 12px 8px 8px;
+      background: var(--surface-alt);
+      border: none;
+      border-radius: 14px;
+      margin: 6px 0;
+      border-left: 3px solid var(--accent);
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .meal-item:active { background: var(--surface-soft); }
+    .meal-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      cursor: zoom-in;
+    }
+    .meal-body { display: block; flex: 1; min-width: 0; }
+    .meal-item .meal-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .meal-item .meal-type {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent-strong);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .meal-item .meal-time { font-size: 0.7rem; color: var(--text-dim); white-space: nowrap; }
+    .meal-item .meal-name { display: block; font-size: 0.88rem; font-weight: 600; color: var(--text); margin-top: 2px; }
+    .meal-item .meal-note { display: block; font-size: 0.74rem; color: var(--text-soft); margin-top: 2px; line-height: 1.4; }
+    .meal-item .meal-budget {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* stay card reuses .meal-item structure with a blue accent */
+    .stay-item { border-left-color: #4a6fa5; }
+    .stay-item .meal-type { color: #345580; }
+    .stay-item .meal-budget { color: #345580; background: #dbe4ef; }
+
+    /* transit card reuses .meal-item structure with a slate accent */
+    .transit-item { border-left-color: #6a6558; }
+    .transit-item .meal-type { color: #4a4638; }
+
+    .meal-item.highlight { box-shadow: 0 0 0 2px var(--accent-strong) inset; }
+
+    /* ——— train journey card ——— */
+    .train-card {
+      background: #1f2a3d;
+      color: #fff;
+      border-radius: 18px;
+      padding: 14px 16px 16px 16px;
+      margin: 6px 0 10px 0;
+    }
+    .train-card .train-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .train-card .train-route { font-size: 0.95rem; font-weight: 700; }
+    .train-card .train-date { font-size: 0.7rem; color: #b7c1d6; }
+    .train-card .train-name { font-size: 0.78rem; color: #b7c1d6; margin-top: 3px; }
+    .train-card .train-times {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 0 4px 0;
+    }
+    .train-card .t-block { display: flex; flex-direction: column; gap: 2px; }
+    .train-card .t-block.end { align-items: flex-end; text-align: right; }
+    .train-card .t-time { font-size: 1.05rem; font-weight: 700; }
+    .train-card .t-label { font-size: 0.7rem; color: #b7c1d6; }
+    .train-card .t-mid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: #8a97b0;
+      font-size: 0.68rem;
+      padding: 0 8px;
+      position: relative;
+    }
+    .train-card .t-mid::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      border-top: 1px dashed #45526c;
+    }
+    .train-card .t-mid .t-icon { font-size: 1.1rem; background: #1f2a3d; padding: 0 4px; z-index: 1; }
+    .train-card .train-stations {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .train-card .station-btn {
+      flex: 1;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: none;
+      border-radius: 40px;
+      padding: 8px 6px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .train-card .station-btn:active { background: rgba(255,255,255,0.2); }
+
+    /* ——— notice card ——— */
+    .notice-card {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: transparent;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin: 6px 0;
+    }
+    .notice-card .notice-icon { font-size: 1.05rem; flex-shrink: 0; margin-top: 1px; }
+    .notice-card .notice-title { font-size: 0.78rem; font-weight: 700; color: var(--text); }
+    .notice-card .notice-text { font-size: 0.76rem; color: var(--text-soft); line-height: 1.45; margin-top: 2px; }
+
+    /* ——— travel chip (transfer between two stops) ——— */
+    .travel-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 4px 6px 12px;
+      margin: 2px 0;
+    }
+    .travel-chip .travel-icon {
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      width: 22px;
+      text-align: center;
+    }
+    .travel-chip .travel-info { flex: 1; min-width: 0; }
+    .travel-chip .travel-route { font-size: 0.74rem; font-weight: 600; color: var(--text-soft); }
+    .travel-chip .travel-meta { font-size: 0.68rem; color: var(--text-dim); margin-top: 1px; }
+    .travel-chip .route-btn {
+      flex-shrink: 0;
+      background: var(--surface-soft);
+      border: none;
+      color: var(--accent-strong);
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .travel-chip .route-btn:active { background: var(--accent-soft); }
+
+    /* --- map view --- */
+    #mapView { background: #e3dbd2; }
+    #map { width: 100%; height: 100%; background: #d6cdc2; }
+
+    .marker-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+    .marker-badge.active { background: var(--accent-strong); transform: scale(1.15); }
+
+    .meal-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: #a8632f;
+      color: #fff;
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+    .stay-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50% 50% 50% 4px;
+      background: #4a6fa5;
+      color: #fff;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+    .transit-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #6a6558;
+      color: #fff;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    .map-sheet {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 1000;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      align-items: center;
+    }
+    .map-sheet.hidden { display: none; }
+    .map-sheet .sheet-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #dad1c7;
+      cursor: zoom-in;
+    }
+    .map-sheet .sheet-img:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .map-sheet .sheet-body { flex: 1; min-width: 0; }
+    .map-sheet .sheet-title { font-weight: 600; font-size: 0.88rem; }
+    .map-sheet .sheet-time { font-size: 0.7rem; color: var(--text-dim); margin: 1px 0 3px 0; }
+    .map-sheet .sheet-desc {
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .sheet-maps-btn {
+      display: inline-block;
+      margin-top: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      border: none;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .sheet-maps-btn:active { background: var(--accent); color: #fff; }
+    .sheet-close {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-soft);
+      color: var(--text-dim);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* ——— bottom nav ——— */
+    .bottom-nav {
+      flex: 0 0 auto;
+      display: flex;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding-bottom: var(--safe-b);
+      z-index: 5;
+    }
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      padding: 8px 0 6px 0;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      cursor: pointer;
+    }
+    .nav-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 16px;
+      border-radius: 16px;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    .nav-btn .icon { font-size: 1.2rem; transition: transform 0.15s ease; }
+    .nav-btn .label { font-size: 0.68rem; font-weight: 500; transition: font-weight 0.15s ease; }
+    .nav-btn.active { color: var(--accent-strong); }
+    .nav-btn.active .nav-pill { background: var(--accent-soft); }
+    .nav-btn.active .icon { transform: scale(1.1); }
+    .nav-btn.active .label { font-weight: 700; }
+    .nav-btn:active .nav-pill { background: var(--surface-soft); }
+
+    /* ——— fullscreen lightbox ——— */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,9,8,0.97);
+      z-index: 50;
+    }
+    .lightbox.hidden { display: none; }
+    .lightbox-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .lightbox-track::-webkit-scrollbar { display: none; }
+    .lightbox-slide {
+      flex: 0 0 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      scroll-snap-align: start;
+      box-sizing: border-box;
+      padding: 0 8px;
+    }
+    .lightbox-slide img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: calc(14px + var(--safe-t));
+      right: 14px;
+      z-index: 51;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .lightbox-count {
+      position: absolute;
+      top: calc(20px + var(--safe-t));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 51;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: rgba(255,255,255,0.15);
+      padding: 4px 14px;
+      border-radius: 20px;
+    }
+    .lightbox-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(16px + var(--safe-b));
+      z-index: 51;
+      text-align: center;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0 20px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    }
+
+    /* ——— cost management ——— */
+    #costView { background: var(--surface); }
+    .cost-scroll { overflow-y: auto; height: 100%; padding: 14px 14px 24px 14px; -webkit-overflow-scrolling: touch; }
+
+    .cost-settings { display: flex; gap: 10px; margin-bottom: 14px; }
+    .cost-field {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+    .cost-field input {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      width: 100%;
+    }
+    .cost-field input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+    .cost-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cost-stat {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .cost-stat .cs-label { font-size: 0.66rem; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.03em; }
+    .cost-stat .cs-value { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-top: 3px; }
+    .cost-stat.wide { grid-column: 1 / -1; }
+    .cost-stat.positive .cs-value { color: #2f7a4d; }
+    .cost-stat.negative .cs-value { color: #b3413a; }
+
+    .cost-section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 18px 0 8px 2px;
+    }
+
+    .cost-cat-list { display: flex; flex-direction: column; gap: 6px; }
+    .cost-cat-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+    }
+    .cost-cat-row .cc-name { flex: 1; font-weight: 600; color: var(--text); }
+    .cost-cat-row .cc-amount { font-weight: 700; color: var(--text); }
+
+    .cost-actions-row { display: flex; gap: 8px; margin-top: 16px; }
+    .cost-btn {
+      flex: 1;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 11px 0;
+      border-radius: 40px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .cost-btn:active { background: var(--accent-strong); }
+    .cost-btn.ghost { background: var(--surface-alt); color: var(--accent-strong); border: 1px solid var(--border); }
+    .cost-btn.small { flex: 0 0 auto; padding: 6px 12px; font-size: 0.68rem; }
+    .cost-btn.danger { background: #f4e3e1; color: #a3392f; }
+
+    .expense-form {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .expense-form.hidden { display: none; }
+    .expense-form .ef-title { font-size: 0.82rem; font-weight: 700; margin-bottom: 2px; }
+    .expense-form .ef-row { display: flex; gap: 8px; }
+    .ef-input {
+      flex: 1;
+      min-width: 0;
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+    .ef-input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+    .cost-day-group { margin-bottom: 4px; }
+    .cost-day-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 10px 2px 6px 2px;
+    }
+    .cost-day-head .cd-title { font-size: 0.8rem; font-weight: 700; color: var(--text); }
+    .cost-day-head .cd-total { font-size: 0.78rem; font-weight: 700; color: var(--accent-strong); }
+
+    .cost-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin: 4px 0;
+    }
+    .cost-line .cl-icon { font-size: 0.95rem; flex-shrink: 0; width: 20px; text-align: center; }
+    .cost-line .cl-info { flex: 1; min-width: 0; }
+    .cost-line .cl-label { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+    .cost-line .cl-sub { font-size: 0.66rem; color: var(--text-dim); margin-top: 1px; }
+    .cost-line .cl-actual {
+      width: 76px;
+      flex-shrink: 0;
+      font-family: inherit;
+      font-size: 0.78rem;
+      text-align: right;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 6px;
+    }
+    .cost-line .cl-actual:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+    .cost-line .cl-clear {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+    .cost-line .cl-del {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: #f4e3e1;
+      color: #a3392f;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+    .cost-empty { font-size: 0.76rem; color: var(--text-dim); padding: 6px 2px; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #costView, #costView * { visibility: visible; }
+      #costView { position: absolute; inset: 0; height: auto; overflow: visible; }
+      .cost-scroll { overflow: visible; height: auto; }
+      .cost-actions-row, .expense-form, .cl-actual, .cl-clear, .cl-del, .cost-settings input { display: none !important; }
+    }
+
+    /* fallback image */
+    .img-fallback {
+      background: #d9d0c8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5f554b;
+      font-size: 0.7rem;
+    }
+
+    @media (max-width: 340px) {
+      .app-header h1 { font-size: 1.05rem; }
+      .location-item .thumb { width: 40px; height: 40px; }
+      .carousel-track img { height: 130px; }
+      .day-tabs.three .day-tab { font-size: 0.6rem; padding: 8px 1px; }
+    }
+
+    /* ——— tablet: wider stacked column ——— */
+    @media (min-width: 700px) {
+      .app { max-width: 640px; }
+      .app-header h1 { font-size: 1.3rem; }
+      .carousel-track img { height: 220px; }
+      .detail-desc { font-size: 0.92rem; }
+    }
+
+    /* ——— desktop / landscape tablet: split view ——— */
+    @media (min-width: 1024px) {
+      body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+      .app {
+        max-width: 1180px;
+        width: 100%;
+        height: 90vh;
+        height: 90dvh;
+        border-radius: 24px;
+        overflow: hidden;
+      }
+      .nav-btn[data-view="list"], .nav-btn[data-view="map"] { display: none; }
+      .view-map-btn { display: none; }
+      .view-stack { display: grid; grid-template-columns: minmax(380px, 440px) 1fr; }
+      #listView, #mapView, #listView.hidden, #mapView.hidden { display: block; position: relative; inset: auto; height: 100%; }
+      #listView { border-right: 1px solid var(--border); }
+      #mapView { overflow: hidden; }
+      #costView { z-index: 6; background: var(--surface); }
+      .carousel-track img { height: 260px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <!-- header -->
+  <header class="app-header">
+    <h1>🌿 Ahmedabad ⇄ Jaipur · 28–31 Aug</h1>
+    <div class="day-tabs three" role="tablist" aria-label="Trip day">
+      <button class="day-tab active" data-day="1" type="button" role="tab" id="dayTabBtn1" aria-selected="true" aria-controls="day1">28 Aug · Arrival</button>
+      <button class="day-tab" data-day="2" type="button" role="tab" id="dayTabBtn2" aria-selected="false" aria-controls="day2">29 Aug · Jaipur</button>
+      <button class="day-tab" data-day="3" type="button" role="tab" id="dayTabBtn3" aria-selected="false" aria-controls="day3">30 Aug · Return</button>
+    </div>
+  </header>
+
+  <div class="view-stack">
+    <!-- itinerary list view -->
+    <section class="view" id="listView">
+      <div class="detail-card" id="detailCard">
+        <div class="head">
+          <h2 id="detailTitle">📍 Choose a place</h2>
+          <span class="time-badge" id="detailTime">—</span>
+        </div>
+        <div class="carousel" id="detailCarousel">
+          <div class="carousel-track" id="detailTrack"></div>
+          <span class="carousel-count" id="carouselCount">1/5</span>
+          <span class="carousel-expand" aria-hidden="true">⛶</span>
+          <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+        <div class="detail-desc" id="detailDesc">Tap any card below to see details.</div>
+        <div class="detail-highlight hidden" id="detailHighlight">
+          <span class="dh-icon">✨</span>
+          <span id="detailHighlightText"></span>
+        </div>
+        <button class="view-map-btn" id="viewOnMapBtn" type="button">🗺️ View on map</button>
+      </div>
+
+      <div id="day1" class="day-content" role="tabpanel" aria-labelledby="dayTabBtn1">
+        <div class="day-heading">Friday · 28 August 2026</div>
+        <div id="list-day1"></div>
+      </div>
+      <div id="day2" class="day-content hidden" role="tabpanel" aria-labelledby="dayTabBtn2">
+        <div class="day-heading">Saturday · 29 August 2026</div>
+        <div id="list-day2"></div>
+      </div>
+      <div id="day3" class="day-content hidden" role="tabpanel" aria-labelledby="dayTabBtn3">
+        <div class="day-heading">Sunday · 30 August 2026</div>
+        <div id="list-day3"></div>
+      </div>
+
+      <div class="app-credit">Designed &amp; developed by <strong>Narendra Makadiya</strong></div>
+    </section>
+
+    <!-- map view -->
+    <section class="view hidden" id="mapView">
+      <div id="map"></div>
+      <div class="map-sheet hidden" id="mapSheet">
+        <img class="sheet-img" id="sheetImg" src="" alt="" tabindex="0" role="button" />
+        <div class="sheet-body">
+          <div class="sheet-title" id="sheetTitle">—</div>
+          <div class="sheet-time" id="sheetTime">—</div>
+          <div class="sheet-desc" id="sheetDesc"></div>
+          <button class="sheet-maps-btn" id="sheetMapsBtn" type="button" data-query="">📍 Open in Google Maps</button>
+        </div>
+        <button class="sheet-close" id="closeSheet" type="button" aria-label="Close">✕</button>
+      </div>
+    </section>
+
+    <!-- cost management view -->
+    <section class="view hidden" id="costView">
+      <div class="cost-scroll" id="costScroll">
+        <div class="cost-settings">
+          <label class="cost-field">
+            <span>👥 Travellers</span>
+            <input type="number" id="travellerInput" min="1" max="20" step="1" inputmode="numeric">
+          </label>
+          <label class="cost-field">
+            <span>🎯 Trip Budget (₹)</span>
+            <input type="number" id="budgetInput" min="0" step="500" inputmode="decimal" placeholder="e.g. 25000">
+          </label>
+        </div>
+
+        <div class="cost-stats" id="costStats"></div>
+
+        <div class="cost-section-title">Category Summary</div>
+        <div class="cost-cat-list" id="costCatList"></div>
+
+        <div class="cost-actions-row">
+          <button class="cost-btn" id="addExpenseBtn" type="button">➕ Add Expense</button>
+          <button class="cost-btn ghost" id="exportBtn" type="button">⬇️ Export</button>
+          <button class="cost-btn ghost" id="printBtn" type="button">🖨️ Print</button>
+        </div>
+
+        <div class="expense-form hidden" id="expenseForm">
+          <div class="ef-title" id="efTitle">Add expense</div>
+          <div class="ef-row">
+            <select id="efCategory" class="ef-input">
+              <option value="Train">🚆 Train</option>
+              <option value="Hotel">🏨 Hotel</option>
+              <option value="Transport">🚕 Transport</option>
+              <option value="Food">🍛 Food</option>
+              <option value="Attraction">🎟️ Attraction</option>
+              <option value="Shopping">🛍️ Shopping</option>
+              <option value="Misc" selected>💳 Misc</option>
+            </select>
+            <select id="efDay" class="ef-input">
+              <option value="1">28 Aug</option>
+              <option value="2">29 Aug</option>
+              <option value="3">30 Aug</option>
+              <option value="4">31 Aug</option>
+            </select>
+          </div>
+          <input type="text" id="efLabel" class="ef-input" placeholder="What was it for?">
+          <div class="ef-row">
+            <input type="number" id="efEst" class="ef-input" placeholder="Estimated ₹ (optional)" inputmode="decimal">
+            <input type="number" id="efActual" class="ef-input" placeholder="Actual ₹" inputmode="decimal">
+          </div>
+          <input type="text" id="efNote" class="ef-input" placeholder="Note (optional)">
+          <div class="ef-row">
+            <button class="cost-btn" id="efSaveBtn" type="button">Save</button>
+            <button class="cost-btn ghost" id="efCancelBtn" type="button">Cancel</button>
+          </div>
+        </div>
+
+        <div class="cost-section-title">Daily Breakdown</div>
+        <div id="costDaily"></div>
+
+        <div class="app-credit">Designed &amp; developed by <strong>Narendra Makadiya</strong></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- bottom nav -->
+  <nav class="bottom-nav" aria-label="Main view">
+    <button class="nav-btn active" data-view="list" type="button" aria-current="page">
+      <span class="nav-pill"><span class="icon" aria-hidden="true">📋</span><span class="label">Itinerary</span></span>
+    </button>
+    <button class="nav-btn" data-view="map" type="button" aria-current="false">
+      <span class="nav-pill"><span class="icon" aria-hidden="true">🗺️</span><span class="label">Map</span></span>
+    </button>
+    <button class="nav-btn" data-view="cost" type="button" aria-current="false">
+      <span class="nav-pill"><span class="icon" aria-hidden="true">💰</span><span class="label">Costs</span></span>
+    </button>
+  </nav>
+</div>
+
+<!-- fullscreen photo lightbox -->
+<div class="lightbox hidden" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">✕</button>
+  <span class="lightbox-count" id="lightboxCount">1/5</span>
+  <div class="lightbox-track" id="lightboxTrack"></div>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  (function(){
+    // ——— DATA ———
+    const locations = [
+      // Day 1
+      { id: 'galta', name: 'Galta Ji Temple', day: 2, time: '8:00 AM', lat: 26.915, lng: 75.833,
+        desc: 'Ancient Hindu temple with sacred springs and kunds, set in a rocky gorge.',
+        highlight: 'Nicknamed the "Monkey Temple" for its resident troops of langurs and macaques — its natural spring-fed kunds are said to have never run dry, even in drought years.',
+        fee: 0,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Galta_Ji_Mandir_%2814-07-2022%29_img_04.jpg/960px-Galta_Ji_Mandir_%2814-07-2022%29_img_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Galtaji_in_Jaipur-7.jpg/960px-Galtaji_in_Jaipur-7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Galtaji_Jaipur_%282022-07-14%29_006.jpg/960px-Galtaji_Jaipur_%282022-07-14%29_006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Galtaji%2C_Jaipur%2C_India.jpg/960px-Galtaji%2C_Jaipur%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Pagoda_looking_thing_in_Galtaji.jpg/960px-Pagoda_looking_thing_in_Galtaji.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'patrika', name: 'Patrika Gate', day: 2, time: '9:15 AM', lat: 26.885, lng: 75.795,
+        desc: 'Vibrant pink sandstone gate with murals depicting Rajasthani culture.',
+        highlight: 'One of India\'s largest cultural gates — each of its 8 pillars is hand-painted with folklore and motifs from a different former princely state of Rajasthan.',
+        fee: 0,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/IMG_AKSHATTHEPATRIKAGATE.jpg/960px-IMG_AKSHATTHEPATRIKAGATE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Patrika_Dwar.jpg/960px-Patrika_Dwar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Patrika_Gate_Front.jpg/960px-Patrika_Gate_Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Patrika_Gate_Jaipur_Rajasthan.jpg/960px-Patrika_Gate_Jaipur_Rajasthan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Patrika_Gate%2C_Jawahar_Circle%2C_Jaipur.jpg/960px-Patrika_Gate%2C_Jawahar_Circle%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'amer', name: 'Amer Fort', day: 2, time: '10:00 AM', lat: 26.985, lng: 75.851,
+        desc: 'Majestic hilltop fort with mirror palace, artistic Hindu style, and elephant rides.',
+        highlight: 'Its Sheesh Mahal (Mirror Palace) is famous for turning a single candle flame into a thousand reflected stars — a 16th-century engineering trick using thousands of tiny convex mirrors.',
+        fee: 100,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/13249-Jaipur_%2849213786686%29.jpg/960px-13249-Jaipur_%2849213786686%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/A_View_of_the_Watching_Domes_in_the_Amer_Fort.jpg/960px-A_View_of_the_Watching_Domes_in_the_Amer_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/A_view_through_the_gaps_of_amer_fort.jpg/960px-A_view_through_the_gaps_of_amer_fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Aamer_fort_inside_view.jpg/960px-Aamer_fort_inside_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/A_beautiful_cenotaphs_of_amber_fort_carved_._-_panoramio.jpg/960px-A_beautiful_cenotaphs_of_amber_fort_carved_._-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'panna', name: 'Panna Meena Stepwell', day: 2, time: '12:30 PM', lat: 26.983, lng: 75.847,
+        desc: 'Symmetrical stepwell with geometric stairs, a favourite film location.',
+        highlight: 'A geometric optical illusion — no two of its criss-crossing double staircases meet at the same level, which is exactly why it\'s such a favourite for film shoots and photographers.',
+        fee: 0,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/20191219_Panna_Meena_ka_Kund_step_well%2C_Amber%2C_Jaipur%2C_1130_9628.jpg/960px-20191219_Panna_Meena_ka_Kund_step_well%2C_Amber%2C_Jaipur%2C_1130_9628.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/20191219_Panna_Meena_ka_Kund_step_well%2C_Amber%2C_Jaipur%2C_1130_9630.jpg/960px-20191219_Panna_Meena_ka_Kund_step_well%2C_Amber%2C_Jaipur%2C_1130_9630.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Amer_Jaipur_-_Panna_Meena_ka_Kund_%282022%29_-_img_01.jpg/960px-Amer_Jaipur_-_Panna_Meena_ka_Kund_%282022%29_-_img_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Amer_Jaipur_-_Panna_Meena_ka_Kund_%282022%29_-_img_03.jpg/960px-Amer_Jaipur_-_Panna_Meena_ka_Kund_%282022%29_-_img_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Amer_Jaipur_-_Panna_Meena_ka_Kund_%282022%29_-_img_05.jpg/960px-Amer_Jaipur_-_Panna_Meena_ka_Kund_%282022%29_-_img_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'jal', name: 'Jal Mahal', day: 2, time: '1:45 PM', lat: 26.95, lng: 75.836,
+        desc: 'Palace floating in Man Sagar Lake, offering a stunning reflection.',
+        highlight: 'Only its top storey shows above the waterline — four more floors lie submerged, deliberately built that way so the palace could survive the lake\'s seasonal flooding.',
+        fee: 0,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/20191218_Jal_Mahal_Palace_in_Jaipur_1429_9234.jpg/960px-20191218_Jal_Mahal_Palace_in_Jaipur_1429_9234.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/A_close_look_to_Jal_Mahal.jpg/960px-A_close_look_to_Jal_Mahal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Beauty_of_Jal_Mahal.JPG/960px-Beauty_of_Jal_Mahal.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Birds_Eye_View_of_Jal_Mahal_-_Jaipur.jpg/960px-Birds_Eye_View_of_Jal_Mahal_-_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Calmness_of_Jal_Mahal.jpg/960px-Calmness_of_Jal_Mahal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'jaigarh', name: 'Jaigarh Fort', day: 2, time: '2:45 PM', lat: 26.984, lng: 75.863,
+        desc: 'Rugged fort with the world\'s largest cannon on wheels, overlooking Amer.',
+        highlight: 'Home to Jaivana, the largest cannon on wheels ever cast — it was test-fired only once, the shot reportedly landing over 35 km away.',
+        fee: 35,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/20191218_Fort_Jaigarh_w_Jaipurze_1552_9338.jpg/960px-20191218_Fort_Jaigarh_w_Jaipurze_1552_9338.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/20191218_Fort_Jaigarh_w_Jaipurze_1553_9345.jpg/960px-20191218_Fort_Jaigarh_w_Jaipurze_1553_9345.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/20191218_Jaigarh_Fort%2C_Amer%2C_Jaipur_1551_9335.jpg/960px-20191218_Jaigarh_Fort%2C_Amer%2C_Jaipur_1551_9335.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/20191218_Jaigarh_Fort%2C_Amer%2C_Jaipur_1552_9340.jpg/960px-20191218_Jaigarh_Fort%2C_Amer%2C_Jaipur_1552_9340.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/18th_century_.38_bore_iron_pistols_at_Jaigarh_Fort.jpg/960px-18th_century_.38_bore_iron_pistols_at_Jaigarh_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'nahargarh', name: 'Nahargarh Fort', day: 2, time: '5:00 PM', lat: 26.931, lng: 75.821,
+        desc: 'Sunset viewpoint with sweeping city views and historic royal retreat.',
+        highlight: 'Its name means "abode of tigers" — legend says construction walls kept collapsing until the fort was named after a restless spirit and appeased with prayers.',
+        fee: 50,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Nahargarh_007.jpg/960px-Nahargarh_007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Nahargarh_fort_jaipur.jpg/960px-Nahargarh_fort_jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/20191218_Fort_Nahargarh%2C_Jaipur_1514_9294.jpg/960px-20191218_Fort_Nahargarh%2C_Jaipur_1514_9294.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/8/82/A_corridor%2C_Nahargarh_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Attractive_Yellow_wall_of_the_Nahargarh_Fort.jpg/960px-Attractive_Yellow_wall_of_the_Nahargarh_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      // Day 2
+      { id: 'hawa', name: 'Hawa Mahal', day: 3, time: '9:00 AM', lat: 26.924, lng: 75.826,
+        desc: 'Palace of Winds, a five-story pink sandstone facade with 953 windows.',
+        highlight: 'Built with 953 tiny latticed windows so royal women could watch street processions below without ever being seen from outside — an architectural solution to purdah, centuries before privacy screens.',
+        fee: 50,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/2013-Jaipur-Hawa-Mahal-104.JPG/960px-2013-Jaipur-Hawa-Mahal-104.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/2013-Jaipur-Hawa-Mahal-107.JPG/960px-2013-Jaipur-Hawa-Mahal-107.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/A_view_of_Hawa_Mahal%2C_Jaipur%2C_Rajasthan.JPG/960px-A_view_of_Hawa_Mahal%2C_Jaipur%2C_Rajasthan.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/A_girl_looks_out_of_a_window_at_the_Hawa_Mahal_in_Jaipur%2C_Rajasthan.jpg/960px-A_girl_looks_out_of_a_window_at_the_Hawa_Mahal_in_Jaipur%2C_Rajasthan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/2013-Jaipur-Hawa-Mahal-109.JPG/960px-2013-Jaipur-Hawa-Mahal-109.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'citypalace', name: 'City Palace', day: 3, time: '10:30 AM', lat: 26.926, lng: 75.823,
+        desc: 'Royal residence with courtyards, gardens, and a museum of royal artefacts.',
+        highlight: 'Part of it is still a private royal residence today — the Jaipur royal family lives in a section of the palace, making it one of the few Indian palaces that\'s museum and home at once.',
+        fee: 300,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/A_facade_in_City_Palace_complex%2C_Jaipur.jpg/960px-A_facade_in_City_Palace_complex%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/A_gate_in_Jaipur_city_palace_looking_out_to_the_Mubaraq_Mahal.jpg/960px-A_gate_in_Jaipur_city_palace_looking_out_to_the_Mubaraq_Mahal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/e/ee/An_entrance_in_the_City_Palace_complex%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Chandra_Mahal_%2826444235058%29.jpg/960px-Chandra_Mahal_%2826444235058%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/City_Palace_%282373915011%29.jpg/960px-City_Palace_%282373915011%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'jantar', name: 'Jantar Mantar', day: 3, time: '12:15 PM', lat: 26.925, lng: 75.824,
+        desc: 'UNESCO-listed astronomical observatory with massive stone instruments.',
+        highlight: 'Its Samrat Yantra is the world\'s largest stone sundial, accurate to within about two seconds — built in 1734 with no electronics at all, just geometry and scale.',
+        fee: 50,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/20191218_Jantar_Mantar%2C_Jaipur_0908_8989.jpg/960px-20191218_Jantar_Mantar%2C_Jaipur_0908_8989.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/A_section_of_Jantar_Mantar.jpg/960px-A_section_of_Jantar_Mantar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Arches_of_Jantar_Mantar.jpg/960px-Arches_of_Jantar_Mantar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Curves_of_Jantar_Mantar.jpg/960px-Curves_of_Jantar_Mantar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Entry_Gate_jantar_mantar_%2CJaipur.jpg/960px-Entry_Gate_jantar_mantar_%2CJaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'albert', name: 'Albert Hall Museum', day: 3, time: '2:00 PM', lat: 26.911, lng: 75.82,
+        desc: 'Rajasthan\'s oldest museum with Indo-Saracenic architecture and rich collections.',
+        highlight: 'Its most talked-about exhibit is a genuine 2,000-year-old Egyptian mummy — one of only a handful on display anywhere in India.',
+        fee: 40,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/7/76/Albert_Hall_%28inside%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Albert_Hall_Museum_by_Ameya_Clicks.jpg/960px-Albert_Hall_Museum_by_Ameya_Clicks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Albert_Hall_Museum_Jaipur_-_courtyard_fountain.jpg/960px-Albert_Hall_Museum_Jaipur_-_courtyard_fountain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Albert_Hall_Museum%2C_Jaipur_1.jpg/960px-Albert_Hall_Museum%2C_Jaipur_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/f/f8/Albert_Hall_Museum%2C_Ram_Niwas_Garden%2C_Jaipur%2C_Rajasthan%2C_India_%282019%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled'
+        ] },
+      { id: 'bapu', name: 'Bapu Bazaar / Johari Bazaar', day: 3, time: '4:30 PM', lat: 26.917, lng: 75.799,
+        desc: 'Vibrant markets for textiles, jewelry, and local Rajasthani handicrafts.',
+        highlight: 'The go-to street for traditional Rajasthani jutti (leather shoes), hand block-printed textiles, and gemstones — bargaining hard here is practically part of the experience.',
+        fee: 0,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/4/45/Derek_Blackadder_India_2005_%2828120001%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Jaipur_Feb_2020_089.jpg/960px-Jaipur_Feb_2020_089.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Johari-bazaar_0.jpg/960px-Johari-bazaar_0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Johari_Bazaar%2C_Jaipur.jpg/960px-Johari_Bazaar%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/5/5f/Johari_Bazar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled'
+        ] }
+    ];
+
+    function placeholderPhoto(icon, label, bg) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+        <rect width="480" height="320" fill="${bg || '#e9dfd2'}"/>
+        <text x="240" y="160" font-size="72" text-anchor="middle" dominant-baseline="middle">${icon}</text>
+        <text x="240" y="222" font-family="system-ui" font-size="20" fill="#5f554b" text-anchor="middle">${label}</text>
+      </svg>`;
+      return 'data:image/svg+xml,' + encodeURIComponent(svg);
+    }
+
+    // Capped budget (for two): breakfast ≤ ₹500, lunch ≤ ₹1,000, dinner ≤ ₹1,000
+    // Real, well-known, long-running Jaipur places — chosen to stay under those caps.
+    // No free-licensed photos exist for these (private businesses, not on Wikimedia Commons),
+    // so each gets a generated placeholder icon-card rather than a fabricated photo.
+    const meals = [
+      { id: 'd1-dinner', day: 1, type: 'Dinner', icon: '🍽️', time: '7:30 PM',
+        name: 'Peacock Rooftop, Hotel Pearl Palace', lat: 26.9182, lng: 75.8158,
+        note: 'Arrival-night dinner, authentic rooftop dining near Hathi Bhata', budget: '₹800–1,000 for two', costEst: 900 },
+      { id: 'd2-breakfast', day: 2, type: 'Breakfast', icon: '🍳', time: '7:00 AM',
+        name: 'Rawat Mishthan Bhandar', lat: 26.9196, lng: 75.8067,
+        note: 'Iconic pyaaz kachori breakfast spot, Sindhi Camp', budget: '₹150–300 for two', costEst: 225 },
+      { id: 'd2-lunch', day: 2, type: 'Lunch', icon: '🍛', time: '1:00 PM',
+        name: 'Handi Restaurant', lat: 26.9095, lng: 75.8181,
+        note: 'Famous for Rajasthani & Mughlai kebabs, Sanganeri Gate', budget: '₹800–1,000 for two', costEst: 900 },
+      { id: 'd2-dinner', day: 2, type: 'Dinner', icon: '🍽️', time: '7:30 PM',
+        name: 'Natraj Restaurant', lat: 26.9147, lng: 75.8085,
+        note: 'Long-running vegetarian favourite on MI Road', budget: '₹700–900 for two', costEst: 800 },
+      { id: 'd3-breakfast', day: 3, type: 'Breakfast', icon: '🍳', time: '8:00 AM',
+        name: 'Laxmi Mishthan Bhandar (LMB)', lat: 26.9214, lng: 75.8258,
+        note: 'Heritage sweets & thali counter since 1954, Johari Bazaar', budget: '₹300–500 for two', costEst: 400 },
+      { id: 'd3-lunch', day: 3, type: 'Lunch', icon: '🍛', time: '1:00 PM',
+        name: 'Four Seasons Restaurant', lat: 26.9067, lng: 75.8021,
+        note: 'Well-loved thali institution in C Scheme, near Albert Hall', budget: '₹800–1,000 for two', costEst: 900 },
+      { id: 'd3-dinner', day: 3, type: 'Dinner', icon: '🍽️', time: '7:00 PM',
+        name: 'Peacock Rooftop, Hotel Pearl Palace', lat: 26.9182, lng: 75.8158,
+        note: 'Final Jaipur dinner before heading to the station', budget: '₹800–1,000 for two', costEst: 900 }
+    ];
+    meals.forEach(m => { m.imgs = [placeholderPhoto(m.icon, m.name)]; });
+    function mealById(id) { return meals.find(m => m.id === id); }
+
+    // Stay: Spree Hotel Jaipur, Bani Park (Madho Singh Road) — booked both nights via Skyscanner,
+    // 2026-08-28 to 2026-08-30, ~₹6,053 total for 2 nights (1 double room). No free-licensed photo
+    // exists for this hotel, so it gets the same generated placeholder treatment as the restaurants.
+    // Coordinates geocoded from the street address (Madho Singh Rd, Bani Park) via OpenStreetMap.
+    const HOTEL = { name: 'Spree Hotel Jaipur', lat: 26.92857, lng: 75.79330, totalCost: 6053 };
+    const stays = [
+      { id: 'stay-n1', day: 1, night: 1, time: 'Check-in · ~6:45 PM', icon: '🏨',
+        name: 'Spree Hotel Jaipur', lat: HOTEL.lat, lng: HOTEL.lng,
+        note: 'Bani Park, Madho Singh Road · Night 1 of 2', budget: '≈₹6,053 total for 2 nights (Skyscanner)',
+        costEst: Math.round(HOTEL.totalCost / 2) },
+      { id: 'stay-n2', day: 2, night: 2, time: 'Back at the hotel · ~9:00 PM', icon: '🏨',
+        name: 'Spree Hotel Jaipur', lat: HOTEL.lat, lng: HOTEL.lng,
+        note: 'Bani Park, Madho Singh Road · Night 2 of 2', budget: '≈₹6,053 total for 2 nights (Skyscanner)',
+        costEst: HOTEL.totalCost - Math.round(HOTEL.totalCost / 2) }
+    ];
+    stays.forEach(s => { s.imgs = [placeholderPhoto(s.icon, s.name, '#dbe4ef')]; });
+    function stayById(id) { return stays.find(s => s.id === id); }
+
+    // Transit: Jaipur Junction railway station — one event for arrival (28 Aug), one for departure (30 Aug).
+    // Coordinates from OpenStreetMap (exact railway-station node, not geocoded from a street address).
+    const STATION = { name: 'Jaipur Junction Railway Station', lat: 26.92079, lng: 75.78665 };
+    const transit = [
+      { id: 'transit-arrival', day: 1, time: '5:50 PM', icon: '🚆',
+        name: 'Arrive at Jaipur Junction', lat: STATION.lat, lng: STATION.lng,
+        note: 'Train 20939 pulls in — trip officially begins here', budget: null },
+      { id: 'transit-departure', day: 3, time: '10:30–10:45 PM', icon: '🚉',
+        name: 'Arrive at Jaipur Junction (for departure)', lat: STATION.lat, lng: STATION.lng,
+        note: 'Comfortable buffer before the 11:55 PM return train', budget: null }
+    ];
+    transit.forEach(t => { t.imgs = [placeholderPhoto(t.icon, t.name, '#e2ded6')]; });
+    function transitById(id) { return transit.find(t => t.id === id); }
+
+    // Trains: fixed, real transport constraints for this trip — never recalculated or invented.
+    const AHMEDABAD_STATION = { name: 'Ahmedabad Junction', lat: 23.02633, lng: 72.60100 };
+    const trains = [
+      { id: 'train-out', day: 1, icon: '🚆',
+        routeLabel: 'Ahmedabad → Jaipur', number: '20939', name: 'Sabarmati–Sultanpur SF',
+        date: '28 Aug 2026', depTime: '8:50 AM', depLabel: 'Ahmedabad',
+        arrTime: '5:50 PM', arrLabel: 'Jaipur', duration: '~9 hrs',
+        from: AHMEDABAD_STATION, to: STATION },
+      { id: 'train-ret', day: 3, icon: '🚆',
+        routeLabel: 'Jaipur → Ahmedabad', number: '12958', name: 'Swarna Jayanti Rajdhani',
+        date: '30 Aug 2026', depTime: '11:55 PM', depLabel: 'Jaipur',
+        arrTime: '8:05 AM · 31 Aug', arrLabel: 'Ahmedabad / Sabarmati', duration: '~8 hr 10 min',
+        from: STATION, to: AHMEDABAD_STATION }
+    ];
+    function trainById(id) { return trains.find(t => t.id === id); }
+
+    // ——— travel-time / distance / cost estimator ———
+    // Straight-line distance between real coordinates, inflated for road routing, converted to a
+    // rough time + auto/cab fare range. These are clearly labelled "estimated" — not live routing data.
+    function haversineKm(a, b) {
+      const R = 6371, toRad = d => d * Math.PI / 180;
+      const dLat = toRad(b.lat - a.lat), dLng = toRad(b.lng - a.lng);
+      const s = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(s));
+    }
+    function estimateTravel(from, to, mode) {
+      const roadKm = haversineKm(from, to) * 1.35;
+      const speedKmh = mode === 'walk' ? 4.5 : mode === 'auto' ? 19 : 21;
+      const overheadMin = mode === 'walk' ? 0 : 8;
+      let mins = Math.round((overheadMin + (roadKm / speedKmh) * 60) / 5) * 5;
+      mins = Math.max(mins, mode === 'walk' ? 5 : 10);
+      let costLow = 0, costHigh = 0;
+      if (mode === 'auto') { costLow = Math.max(50, Math.round(roadKm * 13 / 10) * 10); costHigh = Math.max(60, Math.round(roadKm * 18 / 10) * 10); }
+      if (mode === 'cab') { costLow = Math.max(90, Math.round(roadKm * 12 / 10) * 10); costHigh = Math.max(110, Math.round(roadKm * 17 / 10) * 10); }
+      return { km: roadKm, mins, costLow, costHigh };
+    }
+    const MODE_ICON = { walk: '🚶', auto: '🛺', cab: '🚕' };
+    const MODE_LABEL = { walk: 'Walk', auto: 'Auto', cab: 'Cab' };
+
+    // ——— per-day master timeline (explicit order — train → transfer → hotel → meal → sightseeing → ...) ———
+    function resolveEntity(id) {
+      return locations.find(l => l.id === id) || mealById(id) || stayById(id) || transitById(id) || null;
+    }
+    const timelineSteps = {
+      1: [ // 28 Aug — arrival evening
+        { kind: 'train', ref: 'train-out' },
+        { kind: 'transit', ref: 'transit-arrival' },
+        { kind: 'notice', icon: '🧳', title: 'Collect luggage & exit the station', text: '5:50–6:20 PM buffer to disembark, collect bags and reach the station exit.' },
+        { kind: 'travel', from: 'transit-arrival', to: 'stay-n1', mode: 'cab' },
+        { kind: 'stay', ref: 'stay-n1' },
+        { kind: 'notice', icon: '🌆', title: 'Evening kept light', text: 'After a full travel day, no sightseeing is forced in tonight — freshen up and relax before dinner. Every planned monument is already covered in full on 29–30 Aug.' },
+        { kind: 'travel', from: 'stay-n1', to: 'd1-dinner', mode: 'auto' },
+        { kind: 'meal', ref: 'd1-dinner' },
+        { kind: 'travel', from: 'd1-dinner', to: 'stay-n1', mode: 'auto' }
+      ],
+      2: [ // 29 Aug — full sightseeing day
+        { kind: 'meal', ref: 'd2-breakfast' },
+        { kind: 'travel', from: 'd2-breakfast', to: 'galta', mode: 'cab' },
+        { kind: 'location', ref: 'galta' },
+        { kind: 'travel', from: 'galta', to: 'patrika', mode: 'cab' },
+        { kind: 'location', ref: 'patrika' },
+        { kind: 'travel', from: 'patrika', to: 'amer', mode: 'cab' },
+        { kind: 'location', ref: 'amer' },
+        { kind: 'travel', from: 'amer', to: 'panna', mode: 'walk' },
+        { kind: 'location', ref: 'panna' },
+        { kind: 'travel', from: 'panna', to: 'd2-lunch', mode: 'auto' },
+        { kind: 'meal', ref: 'd2-lunch' },
+        { kind: 'travel', from: 'd2-lunch', to: 'jal', mode: 'cab' },
+        { kind: 'location', ref: 'jal' },
+        { kind: 'travel', from: 'jal', to: 'jaigarh', mode: 'cab' },
+        { kind: 'location', ref: 'jaigarh' },
+        { kind: 'travel', from: 'jaigarh', to: 'nahargarh', mode: 'cab' },
+        { kind: 'location', ref: 'nahargarh' },
+        { kind: 'travel', from: 'nahargarh', to: 'd2-dinner', mode: 'cab' },
+        { kind: 'meal', ref: 'd2-dinner' },
+        { kind: 'travel', from: 'd2-dinner', to: 'stay-n2', mode: 'cab' },
+        { kind: 'stay', ref: 'stay-n2' }
+      ],
+      3: [ // 30 Aug — final day + return train
+        { kind: 'notice', icon: '🧳', title: 'Checkout & luggage', text: 'Check out of Spree Hotel Jaipur this morning. Luggage stays at the reception (most hotels hold bags free for same-day guests) — you\'ll swing back to collect it this evening before heading to the station.' },
+        { kind: 'meal', ref: 'd3-breakfast' },
+        { kind: 'travel', from: 'd3-breakfast', to: 'hawa', mode: 'auto' },
+        { kind: 'location', ref: 'hawa' },
+        { kind: 'travel', from: 'hawa', to: 'citypalace', mode: 'walk' },
+        { kind: 'location', ref: 'citypalace' },
+        { kind: 'travel', from: 'citypalace', to: 'jantar', mode: 'walk' },
+        { kind: 'location', ref: 'jantar' },
+        { kind: 'travel', from: 'jantar', to: 'd3-lunch', mode: 'auto' },
+        { kind: 'meal', ref: 'd3-lunch' },
+        { kind: 'travel', from: 'd3-lunch', to: 'albert', mode: 'auto' },
+        { kind: 'location', ref: 'albert' },
+        { kind: 'travel', from: 'albert', to: 'bapu', mode: 'auto' },
+        { kind: 'location', ref: 'bapu' },
+        { kind: 'notice', icon: '🛍️', title: 'Shopping / free time', text: '4:30–6:30 PM — browse Bapu Bazaar & Johari Bazaar for textiles, jewellery and handicrafts before dinner.' },
+        { kind: 'travel', from: 'bapu', to: 'd3-dinner', mode: 'auto' },
+        { kind: 'meal', ref: 'd3-dinner' },
+        { kind: 'travel', from: 'd3-dinner', to: 'stay-n1', mode: 'auto' },
+        { kind: 'notice', icon: '🧳', title: 'Collect luggage & relax', text: 'Back at Spree Hotel Jaipur ~8:15 PM — pick up your stored bags, freshen up, and unwind in the lobby before heading out around 10:00 PM.' },
+        { kind: 'travel', from: 'stay-n1', to: 'transit-departure', mode: 'cab' },
+        { kind: 'transit', ref: 'transit-departure' },
+        { kind: 'notice', icon: '⏰', title: 'Station buffer', text: 'Recommended arrival: 60–75 minutes before departure. The train leaves at 11:55 PM sharp — don\'t cut it closer than this.' },
+        { kind: 'train', ref: 'train-ret' }
+      ]
+    };
+
+    const state = { day: 1, view: 'list', selectedId: null };
+
+    function getLocationsByDay(day) { return locations.filter(l => l.day === day); }
+    function byId(id) { return locations.find(l => l.id === id); }
+    // index of the slide currently snapped into view, or null while the track is unmeasured (e.g. hidden)
+    function activeSlideIndex(track) {
+      const w = track.clientWidth;
+      return w ? Math.round(track.scrollLeft / w) : null;
+    }
+
+    // ——— static element refs (queried once, reused everywhere) ———
+    const listView = document.getElementById('listView');
+    const mapView = document.getElementById('mapView');
+    const costView = document.getElementById('costView');
+    const dayEls = { 1: document.getElementById('day1'), 2: document.getElementById('day2'), 3: document.getElementById('day3') };
+    const dayTabs = document.querySelectorAll('.day-tab');
+    const navBtns = document.querySelectorAll('.nav-btn');
+
+    // ——— card renderers (one per timeline "kind") ———
+    function locationCardHtml(loc, idx) {
+      return `
+        <button class="location-item" type="button" data-id="${loc.id}">
+          <span class="badge">${idx + 1}</span>
+          <img class="thumb" src="${loc.imgs[0]}" alt="" loading="lazy">
+          <span class="info">
+            <span class="name">${loc.name} <span class="time">${loc.time}</span></span>
+            <span class="desc">${loc.desc}</span>
+          </span>
+        </button>
+      `;
+    }
+    // shared markup for meal / stay / transit "kinds" — they all reuse .meal-item styling
+    function mealLikeCardHtml(entry, modifierClass, dataAttr, typeLabel) {
+      return `
+        <button class="meal-item${modifierClass ? ' ' + modifierClass : ''}" type="button" data-${dataAttr}="${entry.id}">
+          <img class="meal-thumb" src="${entry.imgs[0]}" alt="${entry.name}" loading="lazy">
+          <span class="meal-body">
+            <span class="meal-top">
+              <span class="meal-type">${entry.icon} ${typeLabel}</span>
+              <span class="meal-time">${entry.time}</span>
+            </span>
+            <span class="meal-name">${entry.name}</span>
+            <span class="meal-note">${entry.note}</span>
+            ${entry.budget ? `<span class="meal-budget">${entry.budget}</span>` : ''}
+          </span>
+        </button>
+      `;
+    }
+    function noticeCardHtml(step) {
+      return `
+        <div class="notice-card">
+          <span class="notice-icon">${step.icon}</span>
+          <div>
+            <div class="notice-title">${step.title}</div>
+            <div class="notice-text">${step.text}</div>
+          </div>
+        </div>
+      `;
+    }
+    function travelChipHtml(step) {
+      const from = resolveEntity(step.from), to = resolveEntity(step.to);
+      if (!from || !to) return '';
+      const est = estimateTravel(from, to, step.mode);
+      const costText = step.mode === 'walk' ? '' : ` · ₹${est.costLow}–${est.costHigh} (est.)`;
+      return `
+        <div class="travel-chip">
+          <span class="travel-icon">${MODE_ICON[step.mode]}</span>
+          <div class="travel-info">
+            <div class="travel-route">${MODE_LABEL[step.mode]} · ${from.name} → ${to.name}</div>
+            <div class="travel-meta">~${est.mins} min · ~${est.km.toFixed(1)} km${costText}</div>
+          </div>
+          <button class="route-btn" type="button" data-from="${from.lat},${from.lng}" data-to="${to.lat},${to.lng}">📍 Route</button>
+        </div>
+      `;
+    }
+    function trainCardHtml(train) {
+      return `
+        <div class="train-card">
+          <div class="train-head">
+            <span class="train-route">${train.icon} ${train.routeLabel}</span>
+            <span class="train-date">📅 ${train.date}</span>
+          </div>
+          <div class="train-name">${train.number} · ${train.name}</div>
+          <div class="train-times">
+            <span class="t-block">
+              <span class="t-time">${train.depTime}</span>
+              <span class="t-label">${train.depLabel}</span>
+            </span>
+            <span class="t-mid">
+              <span class="t-icon">🚆</span>
+              <span>${train.duration}</span>
+            </span>
+            <span class="t-block end">
+              <span class="t-time">${train.arrTime}</span>
+              <span class="t-label">${train.arrLabel}</span>
+            </span>
+          </div>
+          <div class="train-stations">
+            <button class="station-btn" type="button" data-query="${train.from.lat},${train.from.lng}">📍 ${train.from.name}</button>
+            <button class="station-btn" type="button" data-query="${train.to.lat},${train.to.lng}">📍 ${train.to.name}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ——— render a full day from its master timeline ———
+    function renderDay(dayNum, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const dayLocations = getLocationsByDay(dayNum);
+      const html = timelineSteps[dayNum].map(step => {
+        if (step.kind === 'location') {
+          const loc = byId(step.ref);
+          return loc ? locationCardHtml(loc, dayLocations.findIndex(l => l.id === loc.id)) : '';
+        }
+        if (step.kind === 'meal') {
+          const m = mealById(step.ref);
+          return m ? mealLikeCardHtml(m, '', 'meal-id', m.type) : '';
+        }
+        if (step.kind === 'stay') {
+          const s = stayById(step.ref);
+          return s ? mealLikeCardHtml(s, 'stay-item', 'stay-id', 'Stay') : '';
+        }
+        if (step.kind === 'transit') {
+          const t = transitById(step.ref);
+          return t ? mealLikeCardHtml(t, 'transit-item', 'transit-id', 'Transit') : '';
+        }
+        if (step.kind === 'notice') return noticeCardHtml(step);
+        if (step.kind === 'travel') return travelChipHtml(step);
+        if (step.kind === 'train') {
+          const tr = trainById(step.ref);
+          return tr ? trainCardHtml(tr) : '';
+        }
+        return '';
+      }).join('');
+      container.innerHTML = html;
+    }
+    renderDay(1, 'list-day1');
+    renderDay(2, 'list-day2');
+    renderDay(3, 'list-day3');
+
+    // ——— map ———
+    const map = L.map('map', { tap: false, zoomControl: false }).setView([26.95, 75.82], 12);
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    const markerGroup = L.layerGroup().addTo(map);
+    const mealMarkerGroup = L.layerGroup().addTo(map);
+    const stayMarkerGroup = L.layerGroup().addTo(map);
+    const transitMarkerGroup = L.layerGroup().addTo(map);
+    const routeGroup = L.layerGroup().addTo(map);
+    let markers = {};
+    let mealMarkers = {};
+    let stayMarkers = {};
+    let transitMarkers = {};
+
+    function numberIcon(n, active) {
+      return L.divIcon({
+        html: `<div class="marker-badge${active ? ' active' : ''}">${n}</div>`,
+        className: '',
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+    }
+
+    function mealIcon() {
+      return L.divIcon({
+        html: `<div class="meal-badge">🍴</div>`,
+        className: '',
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
+      });
+    }
+
+    function stayIcon() {
+      return L.divIcon({
+        html: `<div class="stay-badge">🏨</div>`,
+        className: '',
+        iconSize: [26, 26],
+        iconAnchor: [13, 13]
+      });
+    }
+
+    function transitIcon() {
+      return L.divIcon({
+        html: `<div class="transit-badge">🚉</div>`,
+        className: '',
+        iconSize: [26, 26],
+        iconAnchor: [13, 13]
+      });
+    }
+
+    function buildMapForDay(dayNum) {
+      markerGroup.clearLayers();
+      mealMarkerGroup.clearLayers();
+      stayMarkerGroup.clearLayers();
+      transitMarkerGroup.clearLayers();
+      routeGroup.clearLayers();
+      markers = {};
+      mealMarkers = {};
+      stayMarkers = {};
+      transitMarkers = {};
+      const items = getLocationsByDay(dayNum);
+      items.forEach((loc, idx) => {
+        const marker = L.marker([loc.lat, loc.lng], { icon: numberIcon(idx + 1, loc.id === state.selectedId) }).addTo(markerGroup);
+        marker.on('click', () => selectLocation(loc.id, { fly: false }));
+        markers[loc.id] = marker;
+      });
+      const dayMeals = meals.filter(m => m.day === dayNum);
+      dayMeals.forEach(meal => {
+        const marker = L.marker([meal.lat, meal.lng], { icon: mealIcon() }).addTo(mealMarkerGroup);
+        marker.on('click', () => selectMeal(meal, { fly: false }));
+        mealMarkers[meal.id] = marker;
+      });
+      const dayStays = stays.filter(s => s.day === dayNum);
+      dayStays.forEach(stay => {
+        const marker = L.marker([stay.lat, stay.lng], { icon: stayIcon() }).addTo(stayMarkerGroup);
+        marker.on('click', () => selectStay(stay, { fly: false }));
+        stayMarkers[stay.id] = marker;
+      });
+      const dayTransit = transit.filter(t => t.day === dayNum);
+      dayTransit.forEach(t => {
+        const marker = L.marker([t.lat, t.lng], { icon: transitIcon() }).addTo(transitMarkerGroup);
+        marker.on('click', () => selectTransit(t, { fly: false }));
+        transitMarkers[t.id] = marker;
+      });
+      const coords = items.map(l => [l.lat, l.lng]);
+      if (coords.length > 1) {
+        L.polyline(coords, { color: '#9f7e66', weight: 3, opacity: 0.45, dashArray: '6,8' }).addTo(routeGroup);
+      }
+      const allCoords = coords
+        .concat(dayMeals.map(m => [m.lat, m.lng]))
+        .concat(dayStays.map(s => [s.lat, s.lng]))
+        .concat(dayTransit.map(t => [t.lat, t.lng]));
+      if (allCoords.length) {
+        map.fitBounds(allCoords, { padding: [40, 60], maxZoom: 15 });
+      }
+    }
+
+    function refreshMarkerIcons() {
+      const items = getLocationsByDay(state.day);
+      items.forEach((loc, idx) => {
+        const m = markers[loc.id];
+        if (m) m.setIcon(numberIcon(idx + 1, loc.id === state.selectedId));
+      });
+    }
+
+    // ——— detail card + map sheet ———
+    const detailTitle = document.getElementById('detailTitle');
+    const detailTime = document.getElementById('detailTime');
+    const detailDesc = document.getElementById('detailDesc');
+    const detailHighlight = document.getElementById('detailHighlight');
+    const detailHighlightText = document.getElementById('detailHighlightText');
+    const detailTrack = document.getElementById('detailTrack');
+    const carouselDots = document.getElementById('carouselDots');
+    const carouselCount = document.getElementById('carouselCount');
+
+    const mapSheet = document.getElementById('mapSheet');
+    const sheetImg = document.getElementById('sheetImg');
+    const sheetTitle = document.getElementById('sheetTitle');
+    const sheetTime = document.getElementById('sheetTime');
+    const sheetDesc = document.getElementById('sheetDesc');
+    const sheetMapsBtn = document.getElementById('sheetMapsBtn');
+
+    function renderCarousel(loc) {
+      const imgs = loc.imgs;
+      detailTrack.innerHTML = imgs.map((src, i) =>
+        `<img src="${src}" alt="${loc.name} photo ${i + 1}" loading="${i === 0 ? 'eager' : 'lazy'}" tabindex="0" role="button">`
+      ).join('');
+      carouselDots.innerHTML = imgs.map((_, i) =>
+        `<span class="dot${i === 0 ? ' active' : ''}"></span>`
+      ).join('');
+      carouselCount.textContent = `1/${imgs.length}`;
+      detailTrack.scrollLeft = 0;
+    }
+
+    detailTrack.addEventListener('scroll', function() {
+      const idx = activeSlideIndex(detailTrack);
+      if (idx === null) return;
+      carouselDots.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+      carouselCount.textContent = `${idx + 1}/${carouselDots.children.length}`;
+    }, { passive: true });
+
+    function updateDetail(loc) {
+      detailTitle.textContent = `📍 ${loc.name}`;
+      detailTime.textContent = loc.time;
+      detailDesc.textContent = loc.desc;
+      if (loc.highlight) {
+        detailHighlightText.textContent = loc.highlight;
+        detailHighlight.classList.remove('hidden');
+      } else {
+        detailHighlight.classList.add('hidden');
+      }
+      renderCarousel(loc);
+    }
+
+    function updateMapSheet(loc) {
+      sheetTitle.textContent = loc.name;
+      sheetTime.textContent = loc.time;
+      sheetDesc.textContent = loc.desc;
+      sheetImg.src = loc.imgs[0];
+      sheetImg.alt = loc.name;
+      sheetMapsBtn.dataset.query = `${loc.lat},${loc.lng}`;
+      mapSheet.classList.remove('hidden');
+    }
+
+    sheetMapsBtn.addEventListener('click', function() {
+      if (!this.dataset.query) return;
+      const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(this.dataset.query)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    sheetImg.addEventListener('click', function() {
+      const entity = currentSelectedEntity();
+      if (entity) openLightbox(entity, 0);
+    });
+    sheetImg.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sheetImg.click(); }
+    });
+
+    // clears any highlighted card, then highlights the one matching data-{attr}="{id}"
+    function highlightCard(attr, id) {
+      document.querySelectorAll('.location-item.highlight, .meal-item.highlight').forEach(el => el.classList.remove('highlight'));
+      const el = listView.querySelector(`[data-${attr}="${id}"]`);
+      if (el) el.classList.add('highlight');
+    }
+
+    // the detail card lives at the very top of the list — scroll back up so a newly
+    // selected card's photo/details are actually visible instead of staying off-screen
+    function scrollListToTop() {
+      listView.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectMeal(meal, opts) {
+      opts = opts || {};
+      state.selectedKind = 'meal';
+      state.selectedId = meal.id;
+      const shaped = { name: `${meal.icon} ${meal.name}`, time: meal.time, desc: `${meal.note} · ${meal.budget}`, imgs: meal.imgs, lat: meal.lat, lng: meal.lng };
+      updateDetail(shaped);
+      updateMapSheet(shaped);
+      highlightCard('meal-id', meal.id);
+      if (!opts.fly) scrollListToTop();
+      const marker = mealMarkers[meal.id];
+      if (marker) {
+        if (opts.fly) map.flyTo([meal.lat, meal.lng], 15, { duration: 0.7 });
+        else map.setView([meal.lat, meal.lng], Math.max(map.getZoom(), 14), { animate: false });
+      }
+    }
+
+    function selectStay(stay, opts) {
+      opts = opts || {};
+      state.selectedKind = 'stay';
+      state.selectedId = stay.id;
+      const shaped = { name: `${stay.icon} ${stay.name}`, time: stay.time, desc: `${stay.note} · ${stay.budget}`, imgs: stay.imgs, lat: stay.lat, lng: stay.lng };
+      updateDetail(shaped);
+      updateMapSheet(shaped);
+      highlightCard('stay-id', stay.id);
+      if (!opts.fly) scrollListToTop();
+      const marker = stayMarkers[stay.id];
+      if (marker) {
+        if (opts.fly) map.flyTo([stay.lat, stay.lng], 15, { duration: 0.7 });
+        else map.setView([stay.lat, stay.lng], Math.max(map.getZoom(), 14), { animate: false });
+      }
+    }
+
+    function selectTransit(t, opts) {
+      opts = opts || {};
+      state.selectedKind = 'transit';
+      state.selectedId = t.id;
+      const shaped = { name: `${t.icon} ${t.name}`, time: t.time, desc: t.budget ? `${t.note} · ${t.budget}` : t.note, imgs: t.imgs, lat: t.lat, lng: t.lng };
+      updateDetail(shaped);
+      updateMapSheet(shaped);
+      highlightCard('transit-id', t.id);
+      if (!opts.fly) scrollListToTop();
+      const marker = transitMarkers[t.id];
+      if (marker) {
+        if (opts.fly) map.flyTo([t.lat, t.lng], 15, { duration: 0.7 });
+        else map.setView([t.lat, t.lng], Math.max(map.getZoom(), 14), { animate: false });
+      }
+    }
+
+    // dispatches to the right select* by kind — used when re-selecting the current card (e.g. "View on map")
+    function selectByKind(kind, id, opts) {
+      if (kind === 'location') selectLocation(id, opts);
+      else if (kind === 'meal') selectMeal(mealById(id), opts);
+      else if (kind === 'stay') selectStay(stayById(id), opts);
+      else if (kind === 'transit') selectTransit(transitById(id), opts);
+    }
+
+    // the currently-selected entity, whatever kind it is — used to open the detail carousel fullscreen
+    function currentSelectedEntity() {
+      if (state.selectedKind === 'location') return byId(state.selectedId);
+      if (state.selectedKind === 'meal') return mealById(state.selectedId);
+      if (state.selectedKind === 'stay') return stayById(state.selectedId);
+      if (state.selectedKind === 'transit') return transitById(state.selectedId);
+      return null;
+    }
+
+    // first sightseeing stop for the day, or (on the arrival day, which has none) the arrival event
+    function selectDefaultForDay(day, opts) {
+      const first = getLocationsByDay(day)[0];
+      if (first) { selectLocation(first.id, opts); return; }
+      const t = transit.find(x => x.day === day);
+      if (t) selectTransit(t, opts);
+    }
+
+    // ——— fullscreen lightbox ———
+    const lightbox = document.getElementById('lightbox');
+    const lightboxTrack = document.getElementById('lightboxTrack');
+    const lightboxCount = document.getElementById('lightboxCount');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    function openLightbox(loc, startIdx) {
+      lightboxTrack.innerHTML = loc.imgs.map((src, i) =>
+        `<div class="lightbox-slide"><img src="${src}" alt="${loc.name} photo ${i + 1}"></div>`
+      ).join('');
+      lightboxCaption.textContent = loc.name;
+      lightboxCount.textContent = `${startIdx + 1}/${loc.imgs.length}`;
+      lightbox.classList.remove('hidden');
+      lightboxTrack.scrollLeft = startIdx * lightboxTrack.clientWidth;
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightboxTrack.innerHTML = '';
+    }
+
+    detailTrack.addEventListener('click', function(e) {
+      const img = e.target.closest('img');
+      if (!img) return;
+      const entity = currentSelectedEntity();
+      if (!entity) return;
+      const idx = Array.from(detailTrack.children).indexOf(img);
+      openLightbox(entity, Math.max(idx, 0));
+    });
+    // keyboard equivalent for the tabindex="0" carousel photos (Enter / Space)
+    detailTrack.addEventListener('keydown', function(e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const img = e.target.closest('img');
+      if (!img) return;
+      e.preventDefault();
+      img.click();
+    });
+
+    lightboxTrack.addEventListener('scroll', function() {
+      const idx = activeSlideIndex(lightboxTrack);
+      if (idx === null) return;
+      lightboxCount.textContent = `${idx + 1}/${lightboxTrack.children.length}`;
+    }, { passive: true });
+
+    lightboxTrack.addEventListener('click', function(e) {
+      if (e.target === lightboxTrack || e.target.classList.contains('lightbox-slide')) {
+        closeLightbox();
+      }
+    });
+
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
+    });
+
+    function selectLocation(id, opts) {
+      opts = opts || {};
+      const loc = byId(id);
+      if (!loc) return;
+      state.selectedKind = 'location';
+      state.selectedId = id;
+
+      highlightCard('id', id);
+      if (!opts.fly) scrollListToTop();
+      updateDetail(loc);
+      updateMapSheet(loc);
+      refreshMarkerIcons();
+
+      if (markers[id]) {
+        if (opts.fly) {
+          map.flyTo([loc.lat, loc.lng], 15, { duration: 0.7 });
+        } else {
+          map.setView([loc.lat, loc.lng], Math.max(map.getZoom(), 14), { animate: false });
+        }
+      }
+    }
+
+    // ——— card taps (event delegation) ———
+    // "kinds" that share the .meal-item markup but come from different data sets
+    const cardKinds = [
+      { cls: 'stay-item', dataKey: 'stayId', byId: stayById, select: selectStay },
+      { cls: 'transit-item', dataKey: 'transitId', byId: transitById, select: selectTransit }
+    ];
+
+    listView.addEventListener('click', function(e) {
+      const routeBtn = e.target.closest('.route-btn');
+      if (routeBtn) {
+        const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(routeBtn.dataset.from)}&destination=${encodeURIComponent(routeBtn.dataset.to)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      const stationBtn = e.target.closest('.station-btn');
+      if (stationBtn) {
+        const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stationBtn.dataset.query)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      const item = e.target.closest('.location-item');
+      if (item) { selectLocation(item.dataset.id, { fly: false }); return; }
+
+      const card = e.target.closest('.meal-item');
+      if (!card) return;
+      const kind = cardKinds.find(k => card.classList.contains(k.cls));
+      const entry = kind ? kind.byId(card.dataset[kind.dataKey]) : mealById(card.dataset.mealId);
+      const select = kind ? kind.select : selectMeal;
+      if (!entry) return;
+      if (e.target.closest('.meal-thumb')) {
+        openLightbox(entry, 0);
+      } else {
+        switchView('map');
+        select(entry, { fly: true });
+      }
+    });
+
+    document.getElementById('viewOnMapBtn').addEventListener('click', function() {
+      switchView('map');
+      if (state.selectedKind) selectByKind(state.selectedKind, state.selectedId, { fly: true });
+    });
+
+    document.getElementById('closeSheet').addEventListener('click', function() {
+      mapSheet.classList.add('hidden');
+    });
+
+    // ——— day tabs ———
+    dayTabs.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const day = Number(this.dataset.day);
+        if (day === state.day) return;
+        state.day = day;
+        dayTabs.forEach(b => {
+          const isActive = b === this;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-selected', String(isActive));
+        });
+        Object.keys(dayEls).forEach(d => dayEls[d].classList.toggle('hidden', Number(d) !== day));
+        buildMapForDay(day);
+        selectDefaultForDay(day, { fly: false });
+        mapSheet.classList.add('hidden');
+      });
+    });
+
+    // ——— bottom nav (list / map) ———
+    function switchView(view) {
+      state.view = view;
+      navBtns.forEach(b => {
+        const isActive = b.dataset.view === view;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-current', isActive ? 'page' : 'false');
+      });
+      listView.classList.toggle('hidden', view !== 'list');
+      mapView.classList.toggle('hidden', view !== 'map');
+      costView.classList.toggle('hidden', view !== 'cost');
+      if (view === 'map') {
+        setTimeout(function() { map.invalidateSize(); }, 50);
+      }
+      if (view === 'cost') {
+        renderCostTab();
+      }
+    }
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', function() { switchView(this.dataset.view); });
+    });
+
+    // ═══════════════════════════ cost management ═══════════════════════════
+    // Every auto line item below is DERIVED from the existing itinerary data
+    // (trains, stays, meals, locations, timelineSteps) each render — nothing
+    // here is a separate hard-coded copy. Only user-entered actual costs and
+    // free-form expenses (shopping/misc) are persisted, in localStorage.
+    const COST_STORAGE_KEY = 'jaipurTripCost_v1';
+    const DAY_LABEL = { 1: '28 Aug · Friday', 2: '29 Aug · Saturday', 3: '30 Aug · Sunday', 4: '31 Aug · Monday' };
+    const CATEGORY_ORDER = ['Train', 'Hotel', 'Transport', 'Food', 'Attraction', 'Shopping', 'Misc'];
+    const CATEGORY_ICON = { Train: '🚆', Hotel: '🏨', Transport: '🚕', Food: '🍛', Attraction: '🎟️', Shopping: '🛍️', Misc: '💳' };
+
+    function loadCostState() {
+      try {
+        const raw = localStorage.getItem(COST_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            travellers: Number(parsed.travellers) > 0 ? Number(parsed.travellers) : 2,
+            budget: Number(parsed.budget) >= 0 ? Number(parsed.budget) : 0,
+            actuals: parsed.actuals && typeof parsed.actuals === 'object' ? parsed.actuals : {},
+            expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+          };
+        }
+      } catch (e) { /* fall through to defaults on corrupt/unavailable storage */ }
+      return { travellers: 2, budget: 0, actuals: {}, expenses: [] };
+    }
+    const costState = loadCostState();
+    function saveCostState() {
+      try { localStorage.setItem(COST_STORAGE_KEY, JSON.stringify(costState)); } catch (e) { /* storage unavailable — state still works in-memory for this session */ }
+    }
+
+    // build the auto-derived cost line items straight from the itinerary data pools
+    function buildAutoCostLines() {
+      const lines = [];
+      trains.forEach(tr => {
+        lines.push({
+          key: `train:${tr.id}`, category: 'Train', icon: tr.icon, day: tr.day,
+          label: `${tr.routeLabel} · ${tr.number}`, sub: `${tr.date} · ${tr.depTime} → ${tr.arrTime}`,
+          est: null, scale: 'flat'
+        });
+      });
+      stays.forEach(s => {
+        lines.push({
+          key: `stay:${s.id}`, category: 'Hotel', icon: s.icon, day: s.day,
+          label: `${s.name} — Night ${s.night}`, sub: s.note,
+          est: s.costEst, scale: 'flat'
+        });
+      });
+      meals.forEach(m => {
+        lines.push({
+          key: `meal:${m.id}`, category: 'Food', icon: m.icon, day: m.day,
+          label: `${m.type} · ${m.name}`, sub: `${m.time} · est. for two`,
+          est: m.costEst, scale: 'pair'
+        });
+      });
+      locations.forEach(loc => {
+        lines.push({
+          key: `attraction:${loc.id}`, category: 'Attraction', icon: '🎟️', day: loc.day,
+          label: loc.name, sub: loc.time + (loc.fee ? ' · entry fee (approx., per person)' : ' · free entry'),
+          est: loc.fee, scale: 'each'
+        });
+      });
+      Object.keys(timelineSteps).forEach(dayKey => {
+        const day = Number(dayKey);
+        timelineSteps[day].forEach((step, idx) => {
+          if (step.kind !== 'travel') return;
+          const from = resolveEntity(step.from), to = resolveEntity(step.to);
+          if (!from || !to) return;
+          const est = estimateTravel(from, to, step.mode);
+          const mid = step.mode === 'walk' ? 0 : Math.round((est.costLow + est.costHigh) / 2);
+          lines.push({
+            key: `travel:${day}:${idx}`, category: 'Transport', icon: MODE_ICON[step.mode], day,
+            label: `${MODE_LABEL[step.mode]} · ${from.name} → ${to.name}`, sub: `~${est.mins} min · ~${est.km.toFixed(1)} km`,
+            est: mid, scale: 'flat'
+          });
+        });
+      });
+      return lines;
+    }
+
+    // scale a line's baseline estimate by traveller count according to its pricing shape
+    function effectiveEst(line) {
+      if (line.est == null) return null;
+      if (line.scale === 'pair') return Math.round(line.est * (costState.travellers / 2));
+      if (line.scale === 'each') return Math.round(line.est * costState.travellers);
+      return line.est;
+    }
+
+    function computeCostTotals() {
+      const auto = buildAutoCostLines();
+      let estTotal = 0, actualLoggedTotal = 0, bestTotal = 0;
+      const catTotals = {}, dayTotals = { 1: 0, 2: 0, 3: 0, 4: 0 };
+      CATEGORY_ORDER.forEach(c => { catTotals[c] = 0; });
+
+      auto.forEach(line => {
+        const eff = effectiveEst(line);
+        const actual = costState.actuals[line.key];
+        const hasActual = typeof actual === 'number' && !isNaN(actual);
+        if (eff != null) estTotal += eff;
+        if (hasActual) actualLoggedTotal += actual;
+        const best = hasActual ? actual : (eff != null ? eff : 0);
+        bestTotal += best;
+        catTotals[line.category] = (catTotals[line.category] || 0) + best;
+        dayTotals[line.day] = (dayTotals[line.day] || 0) + best;
+      });
+
+      costState.expenses.forEach(exp => {
+        const est = typeof exp.est === 'number' ? exp.est : null;
+        const actual = typeof exp.actual === 'number' ? exp.actual : 0;
+        if (est != null) estTotal += est;
+        actualLoggedTotal += actual;
+        bestTotal += actual;
+        catTotals[exp.category] = (catTotals[exp.category] || 0) + actual;
+        dayTotals[exp.day] = (dayTotals[exp.day] || 0) + actual;
+      });
+
+      return { auto, estTotal, actualLoggedTotal, bestTotal, catTotals, dayTotals };
+    }
+
+    function money(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+    function renderCostStats(t) {
+      const perPerson = costState.travellers > 0 ? t.bestTotal / costState.travellers : t.bestTotal;
+      const remaining = costState.budget - t.bestTotal;
+      const diff = t.bestTotal - t.estTotal;
+      document.getElementById('costStats').innerHTML = `
+        <div class="cost-stat"><div class="cs-label">Estimated Total</div><div class="cs-value">${money(t.estTotal)}</div></div>
+        <div class="cost-stat"><div class="cs-label">Actual Logged</div><div class="cs-value">${money(t.actualLoggedTotal)}</div></div>
+        <div class="cost-stat wide"><div class="cs-label">Total Trip Cost</div><div class="cs-value">${money(t.bestTotal)}</div></div>
+        <div class="cost-stat"><div class="cs-label">Per Person</div><div class="cs-value">${money(perPerson)}</div></div>
+        <div class="cost-stat ${diff > 0 ? 'negative' : diff < 0 ? 'positive' : ''}"><div class="cs-label">Difference</div><div class="cs-value">${diff >= 0 ? '+' : ''}${money(diff)}</div></div>
+        <div class="cost-stat wide ${costState.budget > 0 && remaining < 0 ? 'negative' : 'positive'}"><div class="cs-label">Budget Remaining</div><div class="cs-value">${costState.budget > 0 ? money(remaining) : '— set a budget'}</div></div>
+      `;
+    }
+
+    function renderCategorySummary(t) {
+      document.getElementById('costCatList').innerHTML = CATEGORY_ORDER.map(cat => `
+        <div class="cost-cat-row">
+          <span>${CATEGORY_ICON[cat]}</span>
+          <span class="cc-name">${cat}</span>
+          <span class="cc-amount">${money(t.catTotals[cat] || 0)}</span>
+        </div>
+      `).join('');
+    }
+
+    function costLineRowHtml(line) {
+      const eff = effectiveEst(line);
+      const actual = costState.actuals[line.key];
+      const hasActual = typeof actual === 'number' && !isNaN(actual);
+      return `
+        <div class="cost-line" data-line-key="${line.key}">
+          <span class="cl-icon">${line.icon}</span>
+          <span class="cl-info">
+            <span class="cl-label">${line.label}</span>
+            <span class="cl-sub">${line.sub} · Est ${eff != null ? money(eff) : '—'}</span>
+          </span>
+          <input class="cl-actual" type="number" inputmode="decimal" placeholder="${eff != null ? Math.round(eff) : 'Actual'}" value="${hasActual ? actual : ''}" data-auto-key="${line.key}" aria-label="Actual cost for ${line.label}">
+          ${hasActual ? `<button class="cl-clear" type="button" data-clear-key="${line.key}" title="Clear actual" aria-label="Clear actual cost for ${line.label}">✕</button>` : ''}
+        </div>
+      `;
+    }
+
+    function expenseRowHtml(exp) {
+      return `
+        <div class="cost-line" data-exp-id="${exp.id}">
+          <span class="cl-icon">${CATEGORY_ICON[exp.category] || '💳'}</span>
+          <span class="cl-info">
+            <span class="cl-label">${exp.label}</span>
+            <span class="cl-sub">${exp.category}${exp.note ? ' · ' + exp.note : ''}${typeof exp.est === 'number' ? ' · Est ' + money(exp.est) : ''}</span>
+          </span>
+          <input class="cl-actual" type="number" inputmode="decimal" placeholder="Actual" value="${typeof exp.actual === 'number' ? exp.actual : ''}" data-exp-actual="${exp.id}" aria-label="Actual cost for ${exp.label}">
+          <button class="cl-clear" type="button" data-edit-exp="${exp.id}" title="Edit" aria-label="Edit ${exp.label}">✏️</button>
+          <button class="cl-del" type="button" data-del-exp="${exp.id}" title="Delete" aria-label="Delete ${exp.label}">✕</button>
+        </div>
+      `;
+    }
+
+    function renderDailyBreakdown(t) {
+      const html = [1, 2, 3, 4].map(day => {
+        const dayLines = t.auto.filter(l => l.day === day);
+        const dayExpenses = costState.expenses.filter(e => e.day === day);
+        const rows = dayLines.map(costLineRowHtml).join('') + dayExpenses.map(expenseRowHtml).join('');
+        return `
+          <div class="cost-day-group">
+            <div class="cost-day-head">
+              <span class="cd-title">${DAY_LABEL[day]}</span>
+              <span class="cd-total">${money(t.dayTotals[day] || 0)}</span>
+            </div>
+            ${rows || '<div class="cost-empty">No costs logged for this day yet.</div>'}
+          </div>
+        `;
+      }).join('');
+      document.getElementById('costDaily').innerHTML = html;
+    }
+
+    function renderCostTab() {
+      document.getElementById('travellerInput').value = costState.travellers;
+      document.getElementById('budgetInput').value = costState.budget || '';
+      const totals = computeCostTotals();
+      renderCostStats(totals);
+      renderCategorySummary(totals);
+      renderDailyBreakdown(totals);
+    }
+
+    // ——— settings: travellers + budget ———
+    document.getElementById('travellerInput').addEventListener('change', function() {
+      const v = Math.max(1, Math.round(Number(this.value) || 1));
+      costState.travellers = v;
+      saveCostState();
+      renderCostTab();
+    });
+    document.getElementById('budgetInput').addEventListener('change', function() {
+      const v = Math.max(0, Number(this.value) || 0);
+      costState.budget = v;
+      saveCostState();
+      renderCostTab();
+    });
+
+    // ——— add / edit expense form ———
+    const expenseForm = document.getElementById('expenseForm');
+    const efTitle = document.getElementById('efTitle');
+    const efCategory = document.getElementById('efCategory');
+    const efDay = document.getElementById('efDay');
+    const efLabel = document.getElementById('efLabel');
+    const efEst = document.getElementById('efEst');
+    const efActual = document.getElementById('efActual');
+    const efNote = document.getElementById('efNote');
+    let editingExpenseId = null;
+
+    function openExpenseForm(exp) {
+      editingExpenseId = exp ? exp.id : null;
+      efTitle.textContent = exp ? 'Edit expense' : 'Add expense';
+      efCategory.value = exp ? exp.category : 'Misc';
+      efDay.value = String(exp ? exp.day : state.day);
+      efLabel.value = exp ? exp.label : '';
+      efEst.value = exp && typeof exp.est === 'number' ? exp.est : '';
+      efActual.value = exp && typeof exp.actual === 'number' ? exp.actual : '';
+      efNote.value = exp && exp.note ? exp.note : '';
+      expenseForm.classList.remove('hidden');
+      efLabel.focus();
+    }
+    function closeExpenseForm() {
+      expenseForm.classList.add('hidden');
+      editingExpenseId = null;
+    }
+
+    document.getElementById('addExpenseBtn').addEventListener('click', function() { openExpenseForm(null); });
+    document.getElementById('efCancelBtn').addEventListener('click', closeExpenseForm);
+    document.getElementById('efSaveBtn').addEventListener('click', function() {
+      const label = efLabel.value.trim();
+      const actualVal = efActual.value === '' ? null : Number(efActual.value);
+      if (!label) { efLabel.focus(); return; }
+      if (actualVal === null || isNaN(actualVal)) { efActual.focus(); return; }
+      const est = efEst.value === '' ? null : Number(efEst.value);
+      if (editingExpenseId) {
+        const exp = costState.expenses.find(e => e.id === editingExpenseId);
+        if (exp) {
+          exp.category = efCategory.value; exp.day = Number(efDay.value);
+          exp.label = label; exp.est = est; exp.actual = actualVal; exp.note = efNote.value.trim();
+        }
+      } else {
+        costState.expenses.push({
+          id: 'exp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+          category: efCategory.value, day: Number(efDay.value),
+          label, est, actual: actualVal, note: efNote.value.trim(), createdAt: Date.now()
+        });
+      }
+      saveCostState();
+      closeExpenseForm();
+      renderCostTab();
+    });
+
+    // ——— delegated edits: actual-cost inputs, clear/edit/delete buttons ———
+    document.getElementById('costScroll').addEventListener('input', function(e) {
+      const autoInput = e.target.closest('[data-auto-key]');
+      if (autoInput) {
+        const key = autoInput.dataset.autoKey;
+        if (autoInput.value === '') { delete costState.actuals[key]; }
+        else { const v = Number(autoInput.value); if (!isNaN(v)) costState.actuals[key] = v; }
+        saveCostState();
+        renderCostTab();
+        return;
+      }
+      const expInput = e.target.closest('[data-exp-actual]');
+      if (expInput) {
+        const id = expInput.dataset.expActual;
+        const exp = costState.expenses.find(x => x.id === id);
+        if (exp) {
+          const v = Number(expInput.value);
+          exp.actual = expInput.value === '' ? 0 : (isNaN(v) ? 0 : v);
+          saveCostState();
+          renderCostTab();
+        }
+      }
+    });
+
+    document.getElementById('costScroll').addEventListener('click', function(e) {
+      const clearBtn = e.target.closest('[data-clear-key]');
+      if (clearBtn) {
+        delete costState.actuals[clearBtn.dataset.clearKey];
+        saveCostState();
+        renderCostTab();
+        return;
+      }
+      const editBtn = e.target.closest('[data-edit-exp]');
+      if (editBtn) {
+        const exp = costState.expenses.find(x => x.id === editBtn.dataset.editExp);
+        if (exp) openExpenseForm(exp);
+        return;
+      }
+      const delBtn = e.target.closest('[data-del-exp]');
+      if (delBtn) {
+        costState.expenses = costState.expenses.filter(x => x.id !== delBtn.dataset.delExp);
+        saveCostState();
+        renderCostTab();
+      }
+    });
+
+    // ——— export / print ———
+    document.getElementById('exportBtn').addEventListener('click', function() {
+      const t = computeCostTotals();
+      const rows = [['Day', 'Category', 'Item', 'Estimated (₹)', 'Actual (₹)']];
+      t.auto.forEach(line => {
+        const eff = effectiveEst(line);
+        const actual = costState.actuals[line.key];
+        rows.push([DAY_LABEL[line.day], line.category, line.label, eff != null ? eff : '', typeof actual === 'number' ? actual : '']);
+      });
+      costState.expenses.forEach(exp => {
+        rows.push([DAY_LABEL[exp.day], exp.category, exp.label, typeof exp.est === 'number' ? exp.est : '', exp.actual]);
+      });
+      rows.push([]);
+      rows.push(['', '', 'Estimated Total', t.estTotal, '']);
+      rows.push(['', '', 'Actual Logged', '', t.actualLoggedTotal]);
+      rows.push(['', '', 'Total Trip Cost', '', t.bestTotal]);
+      rows.push(['', '', 'Travellers', costState.travellers, '']);
+      rows.push(['', '', 'Per Person Cost', '', Math.round(t.bestTotal / Math.max(1, costState.travellers))]);
+      rows.push(['', '', 'Trip Budget', costState.budget, '']);
+      rows.push(['', '', 'Budget Remaining', '', costState.budget - t.bestTotal]);
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'jaipur-trip-cost-report.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('printBtn').addEventListener('click', function() {
+      window.print();
+    });
+
+    // ——— init ———
+    buildMapForDay(1);
+    selectDefaultForDay(1, { fly: false });
+    switchView('list');
+
+    // keep the map sized correctly across breakpoint/orientation changes
+    let resizeTimer;
+    window.addEventListener('resize', function() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function() { map.invalidateSize(); }, 150);
+    });
+
+    // global fallback for broken images
+    document.addEventListener('error', function(e) {
+      const t = e.target;
+      if (t.tagName === 'IMG' && !t.classList.contains('img-fallback')) {
+        t.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"%3E%3Crect width="80" height="80" fill="%23d9d0c8"/%3E%3Ctext x="10" y="50" font-family="system-ui" font-size="14" fill="%235f554b"%3E📸%3C/text%3E%3C/svg%3E';
+        t.classList.add('img-fallback');
+      }
+    }, true);
+  })();
+</script>
+</body>
+</html>
