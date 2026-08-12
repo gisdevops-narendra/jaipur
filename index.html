@@ -90,6 +90,7 @@
     }
     .day-tab {
       flex: 1;
+      min-width: 0;
       background: transparent;
       border: none;
       padding: 10px 4px;
@@ -450,6 +451,7 @@
     }
     .train-card .station-btn {
       flex: 1;
+      min-width: 0;
       background: rgba(255,255,255,0.1);
       color: #fff;
       border: none;
@@ -459,6 +461,9 @@
       font-weight: 500;
       font-family: inherit;
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .train-card .station-btn:active { background: rgba(255,255,255,0.2); }
 
@@ -1321,6 +1326,15 @@
 
     // Transit: Jaipur Junction railway station — one event for arrival (28 Aug), one for departure (30 Aug).
     // Coordinates from OpenStreetMap (exact railway-station node, not geocoded from a street address).
+    // Real photos (unlike the restaurants/hotel, a major station is a public landmark with free-licensed
+    // photos on Wikimedia Commons — verified via Category:Jaipur Junction railway station).
+    const STATION_IMGS = [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Jaipur_03-2016_30_Jaipur_railway_station.jpg/960px-Jaipur_03-2016_30_Jaipur_railway_station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Jaipur_03-2016_31_Jaipur_railway_station.jpg/960px-Jaipur_03-2016_31_Jaipur_railway_station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Jaipur_03-2016_32_Jaipur_railway_station.jpg/960px-Jaipur_03-2016_32_Jaipur_railway_station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Jaipur_Junction_platform_scene%2C_2008_%281%29.JPG/960px-Jaipur_Junction_platform_scene%2C_2008_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Jaipur_Junction_platform_scene%2C_2008_%285%29.JPG/960px-Jaipur_Junction_platform_scene%2C_2008_%285%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+    ];
     const STATION = { name: 'Jaipur Junction Railway Station', lat: 26.92079, lng: 75.78665 };
     const transit = [
       { id: 'transit-arrival', day: 1, time: '5:50 PM', icon: '🚆',
@@ -1330,7 +1344,7 @@
         name: 'Arrive at Jaipur Junction (for departure)', lat: STATION.lat, lng: STATION.lng,
         note: 'Comfortable buffer before the 11:55 PM return train', budget: null }
     ];
-    transit.forEach(t => { t.imgs = [placeholderPhoto(t.icon, t.name, '#e2ded6')]; });
+    transit.forEach(t => { t.imgs = STATION_IMGS; });
     function transitById(id) { return transit.find(t => t.id === id); }
 
     // Trains: fixed, real transport constraints for this trip — never recalculated or invented.
