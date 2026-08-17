@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f3efe9" />
+  <meta name="description" content="Semarvav ⇄ Udaipur + Chittorgarh trip planner — itinerary, map, and cost tracker." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Jaipur Trip" />
-  <title>Ahmedabad ⇄ Jaipur Trip · 28–31 Aug 2026</title>
+  <meta name="apple-mobile-web-app-title" content="Udaipur Trip" />
+  <title>Semarvav ⇄ Udaipur + Chittorgarh Trip · 29 Aug–2 Sep 2026</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon-192.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -110,7 +111,7 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
     .day-tab:active:not(.active) { background: #e6dfd6; }
-    .day-tabs.three .day-tab { font-size: 0.7rem; padding: 9px 2px; }
+    .day-tabs.five .day-tab { font-size: 0.6rem; padding: 8px 1px; }
 
     .day-heading {
       font-size: 0.72rem;
@@ -413,10 +414,6 @@
     .stay-item .meal-type { color: #345580; }
     .stay-item .meal-budget { color: #345580; background: #dbe4ef; }
 
-    /* transit card reuses .meal-item structure with a slate accent */
-    .transit-item { border-left-color: #6a6558; }
-    .transit-item .meal-type { color: #4a4638; }
-
     .meal-item.highlight { box-shadow: 0 0 0 2px var(--accent-strong) inset; }
 
     /* ——— train journey card ——— */
@@ -582,20 +579,6 @@
       border: 2px solid #fff;
       box-shadow: 0 2px 6px rgba(0,0,0,0.25);
     }
-    .transit-badge {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #6a6558;
-      color: #fff;
-      font-size: 0.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid #fff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
-    }
-
     .map-sheet {
       position: absolute;
       left: 10px;
@@ -966,7 +949,7 @@
       .app-header h1 { font-size: 1.05rem; }
       .location-item .thumb { width: 40px; height: 40px; }
       .carousel-track img { height: 130px; }
-      .day-tabs.three .day-tab { font-size: 0.6rem; padding: 8px 1px; }
+      .day-tabs.five .day-tab { font-size: 0.5rem; padding: 6px 1px; }
     }
 
     /* ——— tablet: wider stacked column ——— */
@@ -1003,11 +986,13 @@
 <div class="app">
   <!-- header -->
   <header class="app-header">
-    <h1>🌿 Ahmedabad ⇄ Jaipur · 28–31 Aug</h1>
-    <div class="day-tabs three" role="tablist" aria-label="Trip day">
-      <button class="day-tab active" data-day="1" type="button" role="tab" id="dayTabBtn1" aria-selected="true" aria-controls="day1">28 Aug · Arrival</button>
-      <button class="day-tab" data-day="2" type="button" role="tab" id="dayTabBtn2" aria-selected="false" aria-controls="day2">29 Aug · Jaipur</button>
-      <button class="day-tab" data-day="3" type="button" role="tab" id="dayTabBtn3" aria-selected="false" aria-controls="day3">30 Aug · Return</button>
+    <h1>🏰 Semarvav ⇄ Udaipur · 29 Aug–2 Sep</h1>
+    <div class="day-tabs five" role="tablist" aria-label="Trip day">
+      <button class="day-tab active" data-day="1" type="button" role="tab" id="dayTabBtn1" aria-selected="true" aria-controls="day1">29 Aug · Depart</button>
+      <button class="day-tab" data-day="2" type="button" role="tab" id="dayTabBtn2" aria-selected="false" aria-controls="day2">30 Aug · Old City</button>
+      <button class="day-tab" data-day="3" type="button" role="tab" id="dayTabBtn3" aria-selected="false" aria-controls="day3">31 Aug · Lakes</button>
+      <button class="day-tab" data-day="4" type="button" role="tab" id="dayTabBtn4" aria-selected="false" aria-controls="day4">1 Sep · Chittorgarh</button>
+      <button class="day-tab" data-day="5" type="button" role="tab" id="dayTabBtn5" aria-selected="false" aria-controls="day5">2 Sep · Return</button>
     </div>
   </header>
 
@@ -1037,16 +1022,24 @@
       </div>
 
       <div id="day1" class="day-content" role="tabpanel" aria-labelledby="dayTabBtn1">
-        <div class="day-heading">Friday · 28 August 2026</div>
+        <div class="day-heading">Saturday · 29 August 2026</div>
         <div id="list-day1"></div>
       </div>
       <div id="day2" class="day-content hidden" role="tabpanel" aria-labelledby="dayTabBtn2">
-        <div class="day-heading">Saturday · 29 August 2026</div>
+        <div class="day-heading">Sunday · 30 August 2026</div>
         <div id="list-day2"></div>
       </div>
       <div id="day3" class="day-content hidden" role="tabpanel" aria-labelledby="dayTabBtn3">
-        <div class="day-heading">Sunday · 30 August 2026</div>
+        <div class="day-heading">Monday · 31 August 2026</div>
         <div id="list-day3"></div>
+      </div>
+      <div id="day4" class="day-content hidden" role="tabpanel" aria-labelledby="dayTabBtn4">
+        <div class="day-heading">Tuesday · 1 September 2026</div>
+        <div id="list-day4"></div>
+      </div>
+      <div id="day5" class="day-content hidden" role="tabpanel" aria-labelledby="dayTabBtn5">
+        <div class="day-heading">Wednesday · 2 September 2026</div>
+        <div id="list-day5"></div>
       </div>
 
       <div class="app-credit">Designed &amp; developed by <strong>Narendra Makadiya</strong></div>
@@ -1097,7 +1090,7 @@
           <div class="ef-title" id="efTitle">Add expense</div>
           <div class="ef-row">
             <select id="efCategory" class="ef-input">
-              <option value="Train">🚆 Train</option>
+              <option value="Drive">🚗 Drive</option>
               <option value="Hotel">🏨 Hotel</option>
               <option value="Transport">🚕 Transport</option>
               <option value="Food">🍛 Food</option>
@@ -1106,10 +1099,11 @@
               <option value="Misc" selected>💳 Misc</option>
             </select>
             <select id="efDay" class="ef-input">
-              <option value="1">28 Aug</option>
-              <option value="2">29 Aug</option>
-              <option value="3">30 Aug</option>
-              <option value="4">31 Aug</option>
+              <option value="1">29 Aug</option>
+              <option value="2">30 Aug</option>
+              <option value="3">31 Aug</option>
+              <option value="4">1 Sep</option>
+              <option value="5">2 Sep</option>
             </select>
           </div>
           <input type="text" id="efLabel" class="ef-input" placeholder="What was it for?">
@@ -1159,148 +1153,266 @@
   (function(){
     // ——— DATA ———
     const locations = [
-      // Day 1
-      { id: 'galta', name: 'Galta Ji Temple', day: 2, time: '8:00 AM', lat: 26.915, lng: 75.833,
-        desc: 'Ancient Hindu temple with sacred springs and kunds, set in a rocky gorge.',
-        highlight: 'Nicknamed the "Monkey Temple" for its resident troops of langurs and macaques — its natural spring-fed kunds are said to have never run dry, even in drought years.',
-        wiki: 'https://en.wikipedia.org/wiki/Galtaji',
-        fee: 0,
-        imgs: [
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Galta_Ji_Mandir_%2814-07-2022%29_img_04.jpg/960px-Galta_Ji_Mandir_%2814-07-2022%29_img_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Galtaji_in_Jaipur-7.jpg/960px-Galtaji_in_Jaipur-7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Galtaji_Jaipur_%282022-07-14%29_006.jpg/960px-Galtaji_Jaipur_%282022-07-14%29_006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Galtaji%2C_Jaipur%2C_India.jpg/960px-Galtaji%2C_Jaipur%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Pagoda_looking_thing_in_Galtaji.jpg/960px-Pagoda_looking_thing_in_Galtaji.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
-        ] },
-      { id: 'patrika', name: 'Patrika Gate', day: 2, time: '9:15 AM', lat: 26.885, lng: 75.795,
-        desc: 'Vibrant pink sandstone gate with murals depicting Rajasthani culture.',
-        highlight: 'One of India\'s largest cultural gates — each of its 8 pillars is hand-painted with folklore and motifs from a different former princely state of Rajasthan.',
-        fee: 0,
-        imgs: [
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/IMG_AKSHATTHEPATRIKAGATE.jpg/960px-IMG_AKSHATTHEPATRIKAGATE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Patrika_Dwar.jpg/960px-Patrika_Dwar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Patrika_Gate_Front.jpg/960px-Patrika_Gate_Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Patrika_Gate_Jaipur_Rajasthan.jpg/960px-Patrika_Gate_Jaipur_Rajasthan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Patrika_Gate%2C_Jawahar_Circle%2C_Jaipur.jpg/960px-Patrika_Gate%2C_Jawahar_Circle%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
-        ] },
-      { id: 'amer', name: 'Amer Fort', day: 2, time: '10:00 AM', lat: 26.985, lng: 75.851,
-        desc: 'Majestic hilltop fort with mirror palace, artistic Hindu style, and elephant rides.',
-        highlight: 'Its Sheesh Mahal (Mirror Palace) is famous for turning a single candle flame into a thousand reflected stars — a 16th-century engineering trick using thousands of tiny convex mirrors.',
-        wiki: 'https://en.wikipedia.org/wiki/Amber_Fort',
-        fee: 100,
-        imgs: [
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/13249-Jaipur_%2849213786686%29.jpg/960px-13249-Jaipur_%2849213786686%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/A_View_of_the_Watching_Domes_in_the_Amer_Fort.jpg/960px-A_View_of_the_Watching_Domes_in_the_Amer_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/A_view_through_the_gaps_of_amer_fort.jpg/960px-A_view_through_the_gaps_of_amer_fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Aamer_fort_inside_view.jpg/960px-Aamer_fort_inside_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/A_beautiful_cenotaphs_of_amber_fort_carved_._-_panoramio.jpg/960px-A_beautiful_cenotaphs_of_amber_fort_carved_._-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
-        ] },
-      { id: 'panna', name: 'Panna Meena Stepwell', day: 2, time: '12:30 PM', lat: 26.983, lng: 75.847,
-        desc: 'Symmetrical stepwell with geometric stairs, a favourite film location.',
-        highlight: 'A geometric optical illusion — no two of its criss-crossing double staircases meet at the same level, which is exactly why it\'s such a favourite for film shoots and photographers.',
-        fee: 0,
-        imgs: [
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/20191219_Panna_Meena_ka_Kund_step_well%2C_Amber%2C_Jaipur%2C_1130_9628.jpg/960px-20191219_Panna_Meena_ka_Kund_step_well%2C_Amber%2C_Jaipur%2C_1130_9628.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/20191219_Panna_Meena_ka_Kund_step_well%2C_Amber%2C_Jaipur%2C_1130_9630.jpg/960px-20191219_Panna_Meena_ka_Kund_step_well%2C_Amber%2C_Jaipur%2C_1130_9630.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Amer_Jaipur_-_Panna_Meena_ka_Kund_%282022%29_-_img_01.jpg/960px-Amer_Jaipur_-_Panna_Meena_ka_Kund_%282022%29_-_img_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Amer_Jaipur_-_Panna_Meena_ka_Kund_%282022%29_-_img_03.jpg/960px-Amer_Jaipur_-_Panna_Meena_ka_Kund_%282022%29_-_img_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Amer_Jaipur_-_Panna_Meena_ka_Kund_%282022%29_-_img_05.jpg/960px-Amer_Jaipur_-_Panna_Meena_ka_Kund_%282022%29_-_img_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
-        ] },
-      { id: 'jal', name: 'Jal Mahal', day: 2, time: '1:45 PM', lat: 26.95, lng: 75.836,
-        desc: 'Palace floating in Man Sagar Lake, offering a stunning reflection.',
-        highlight: 'Only its top storey shows above the waterline — four more floors lie submerged, deliberately built that way so the palace could survive the lake\'s seasonal flooding.',
-        wiki: 'https://en.wikipedia.org/wiki/Jal_Mahal',
-        fee: 0,
-        imgs: [
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/20191218_Jal_Mahal_Palace_in_Jaipur_1429_9234.jpg/960px-20191218_Jal_Mahal_Palace_in_Jaipur_1429_9234.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/A_close_look_to_Jal_Mahal.jpg/960px-A_close_look_to_Jal_Mahal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Beauty_of_Jal_Mahal.JPG/960px-Beauty_of_Jal_Mahal.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Birds_Eye_View_of_Jal_Mahal_-_Jaipur.jpg/960px-Birds_Eye_View_of_Jal_Mahal_-_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Calmness_of_Jal_Mahal.jpg/960px-Calmness_of_Jal_Mahal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
-        ] },
-      { id: 'jaigarh', name: 'Jaigarh Fort', day: 2, time: '2:45 PM', lat: 26.984, lng: 75.863,
-        desc: 'Rugged fort with the world\'s largest cannon on wheels, overlooking Amer.',
-        highlight: 'Home to Jaivana, the largest cannon on wheels ever cast — it was test-fired only once, the shot reportedly landing over 35 km away.',
-        wiki: 'https://en.wikipedia.org/wiki/Jaigarh_Fort',
-        fee: 35,
-        imgs: [
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/20191218_Fort_Jaigarh_w_Jaipurze_1552_9338.jpg/960px-20191218_Fort_Jaigarh_w_Jaipurze_1552_9338.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/20191218_Fort_Jaigarh_w_Jaipurze_1553_9345.jpg/960px-20191218_Fort_Jaigarh_w_Jaipurze_1553_9345.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/20191218_Jaigarh_Fort%2C_Amer%2C_Jaipur_1551_9335.jpg/960px-20191218_Jaigarh_Fort%2C_Amer%2C_Jaipur_1551_9335.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/20191218_Jaigarh_Fort%2C_Amer%2C_Jaipur_1552_9340.jpg/960px-20191218_Jaigarh_Fort%2C_Amer%2C_Jaipur_1552_9340.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/18th_century_.38_bore_iron_pistols_at_Jaigarh_Fort.jpg/960px-18th_century_.38_bore_iron_pistols_at_Jaigarh_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
-        ] },
-      { id: 'nahargarh', name: 'Nahargarh Fort', day: 2, time: '5:00 PM', lat: 26.931, lng: 75.821,
-        desc: 'Sunset viewpoint with sweeping city views and historic royal retreat.',
-        highlight: 'Its name means "abode of tigers" — legend says construction walls kept collapsing until the fort was named after a restless spirit and appeased with prayers.',
-        wiki: 'https://en.wikipedia.org/wiki/Nahargarh_Fort',
-        fee: 50,
-        imgs: [
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Nahargarh_007.jpg/960px-Nahargarh_007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Nahargarh_fort_jaipur.jpg/960px-Nahargarh_fort_jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/20191218_Fort_Nahargarh%2C_Jaipur_1514_9294.jpg/960px-20191218_Fort_Nahargarh%2C_Jaipur_1514_9294.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/8/82/A_corridor%2C_Nahargarh_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Attractive_Yellow_wall_of_the_Nahargarh_Fort.jpg/960px-Attractive_Yellow_wall_of_the_Nahargarh_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
-        ] },
-      // Day 2
-      { id: 'hawa', name: 'Hawa Mahal', day: 3, time: '9:00 AM', lat: 26.924, lng: 75.826,
-        desc: 'Palace of Winds, a five-story pink sandstone facade with 953 windows.',
-        highlight: 'Built with 953 tiny latticed windows so royal women could watch street processions below without ever being seen from outside — an architectural solution to purdah, centuries before privacy screens.',
-        wiki: 'https://en.wikipedia.org/wiki/Hawa_Mahal',
-        fee: 50,
-        imgs: [
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/2013-Jaipur-Hawa-Mahal-104.JPG/960px-2013-Jaipur-Hawa-Mahal-104.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/2013-Jaipur-Hawa-Mahal-107.JPG/960px-2013-Jaipur-Hawa-Mahal-107.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/A_view_of_Hawa_Mahal%2C_Jaipur%2C_Rajasthan.JPG/960px-A_view_of_Hawa_Mahal%2C_Jaipur%2C_Rajasthan.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/A_girl_looks_out_of_a_window_at_the_Hawa_Mahal_in_Jaipur%2C_Rajasthan.jpg/960px-A_girl_looks_out_of_a_window_at_the_Hawa_Mahal_in_Jaipur%2C_Rajasthan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/2013-Jaipur-Hawa-Mahal-109.JPG/960px-2013-Jaipur-Hawa-Mahal-109.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
-        ] },
-      { id: 'citypalace', name: 'City Palace', day: 3, time: '10:30 AM', lat: 26.926, lng: 75.823,
-        desc: 'Royal residence with courtyards, gardens, and a museum of royal artefacts.',
-        highlight: 'Part of it is still a private royal residence today — the Jaipur royal family lives in a section of the palace, making it one of the few Indian palaces that\'s museum and home at once.',
-        wiki: 'https://en.wikipedia.org/wiki/City_Palace,_Jaipur',
+      // Day 2 (30 Aug) — Udaipur Old City
+      { id: 'citypalace-udaipur', name: 'City Palace, Udaipur', day: 2, time: '9:00 AM', lat: 24.576, lng: 73.683,
+        desc: 'Sprawling lakeside royal palace complex blending Rajput and Mughal styles, built by 22 generations of rulers.',
+        highlight: 'Built up over roughly 400 years by 22 successive maharanas, its Mor Chowk courtyard alone uses 5,000 pieces of colored glass to form five life-size peacocks — one for each season, real and imagined.',
+        wiki: 'https://en.wikipedia.org/wiki/City_Palace,_Udaipur',
         fee: 300,
         imgs: [
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/A_facade_in_City_Palace_complex%2C_Jaipur.jpg/960px-A_facade_in_City_Palace_complex%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/A_gate_in_Jaipur_city_palace_looking_out_to_the_Mubaraq_Mahal.jpg/960px-A_gate_in_Jaipur_city_palace_looking_out_to_the_Mubaraq_Mahal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/e/ee/An_entrance_in_the_City_Palace_complex%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Chandra_Mahal_%2826444235058%29.jpg/960px-Chandra_Mahal_%2826444235058%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/City_Palace_%282373915011%29.jpg/960px-City_Palace_%282373915011%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/City_Palace_Udaipur_Rajasthan_India.JPG/960px-City_Palace_Udaipur_Rajasthan_India.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/City_Palace%2C_Udaipur%2C_20191207_0501_6900.jpg/960px-City_Palace%2C_Udaipur%2C_20191207_0501_6900.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/20191207_City_Palace%2C_Udaipur_1701_7325.jpg/960px-20191207_City_Palace%2C_Udaipur_1701_7325.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/City_Palace%2C_Udaipur%2C_20191207_1542_7282.jpg/960px-City_Palace%2C_Udaipur%2C_20191207_1542_7282.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/View_of_Udaipur_from_City_Palace.jpg/960px-View_of_Udaipur_from_City_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
         ] },
-      { id: 'jantar', name: 'Jantar Mantar', day: 3, time: '12:15 PM', lat: 26.925, lng: 75.824,
-        desc: 'UNESCO-listed astronomical observatory with massive stone instruments.',
-        highlight: 'Its Samrat Yantra is the world\'s largest stone sundial, accurate to within about two seconds — built in 1734 with no electronics at all, just geometry and scale.',
-        wiki: 'https://en.wikipedia.org/wiki/Jantar_Mantar,_Jaipur',
-        fee: 50,
-        imgs: [
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/20191218_Jantar_Mantar%2C_Jaipur_0908_8989.jpg/960px-20191218_Jantar_Mantar%2C_Jaipur_0908_8989.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/A_section_of_Jantar_Mantar.jpg/960px-A_section_of_Jantar_Mantar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Arches_of_Jantar_Mantar.jpg/960px-Arches_of_Jantar_Mantar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Curves_of_Jantar_Mantar.jpg/960px-Curves_of_Jantar_Mantar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Entry_Gate_jantar_mantar_%2CJaipur.jpg/960px-Entry_Gate_jantar_mantar_%2CJaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
-        ] },
-      { id: 'albert', name: 'Albert Hall Museum', day: 3, time: '2:00 PM', lat: 26.911, lng: 75.82,
-        desc: 'Rajasthan\'s oldest museum with Indo-Saracenic architecture and rich collections.',
-        highlight: 'Its most talked-about exhibit is a genuine 2,000-year-old Egyptian mummy — one of only a handful on display anywhere in India.',
-        wiki: 'https://en.wikipedia.org/wiki/Albert_Hall_Museum',
-        fee: 40,
-        imgs: [
-          'https://upload.wikimedia.org/wikipedia/commons/7/76/Albert_Hall_%28inside%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Albert_Hall_Museum_by_Ameya_Clicks.jpg/960px-Albert_Hall_Museum_by_Ameya_Clicks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Albert_Hall_Museum_Jaipur_-_courtyard_fountain.jpg/960px-Albert_Hall_Museum_Jaipur_-_courtyard_fountain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Albert_Hall_Museum%2C_Jaipur_1.jpg/960px-Albert_Hall_Museum%2C_Jaipur_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/f/f8/Albert_Hall_Museum%2C_Ram_Niwas_Garden%2C_Jaipur%2C_Rajasthan%2C_India_%282019%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled'
-        ] },
-      { id: 'bapu', name: 'Bapu Bazaar / Johari Bazaar', day: 3, time: '4:30 PM', lat: 26.917, lng: 75.799,
-        desc: 'Vibrant markets for textiles, jewelry, and local Rajasthani handicrafts.',
-        highlight: 'The go-to street for traditional Rajasthani jutti (leather shoes), hand block-printed textiles, and gemstones — bargaining hard here is practically part of the experience.',
+      { id: 'jagdish-temple', name: 'Jagdish Temple, Udaipur', day: 2, time: '11:00 AM', lat: 24.5798, lng: 73.6839,
+        desc: "Grand 17th-century Indo-Aryan temple dedicated to Vishnu, just outside the City Palace's main gate.",
+        highlight: "Its carved spire rises nearly 79 feet, making it the largest temple in Udaipur — and the inner sanctum's four-armed idol of Vishnu is cut from a single block of black stone, still worshipped daily since 1651.",
+        wiki: 'https://en.wikipedia.org/wiki/Jagdish_Temple,_Udaipur',
         fee: 0,
         imgs: [
-          'https://upload.wikimedia.org/wikipedia/commons/4/45/Derek_Blackadder_India_2005_%2828120001%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Jaipur_Feb_2020_089.jpg/960px-Jaipur_Feb_2020_089.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Johari-bazaar_0.jpg/960px-Johari-bazaar_0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Johari_Bazaar%2C_Jaipur.jpg/960px-Johari_Bazaar%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-          'https://upload.wikimedia.org/wikipedia/commons/5/5f/Johari_Bazar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled'
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Jagdish_Temple_Udaipur.jpg/960px-Jagdish_Temple_Udaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Jagdish_Temple%2C_Udaipur%2C_20191207_0606_6997.jpg/960px-Jagdish_Temple%2C_Udaipur%2C_20191207_0606_6997.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Jagdish_Temple%2C_Udaipur%2C_20191207_0609_7007.jpg/960px-Jagdish_Temple%2C_Udaipur%2C_20191207_0609_7007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Vishnu_-_Jagdish_Temple%2C_Udaipur_-_20191208_1425_7602.jpg/960px-Vishnu_-_Jagdish_Temple%2C_Udaipur_-_20191208_1425_7602.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/JagdishTemple-Udaipur-Rajasthan_JM34.jpg/960px-JagdishTemple-Udaipur-Rajasthan_JM34.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'lake-pichola', name: 'Lake Pichola / Boat Ride', day: 2, time: '12:00 PM', lat: 24.572, lng: 73.679,
+        desc: 'Vast man-made lake ringed by palaces and ghats, best experienced by boat past Jag Niwas and Jag Mandir.',
+        highlight: "Dug in 1362 and later enlarged by Udai Singh II to found Udaipur itself, the lake actually ran completely dry between 1998 and mid-2005 — a reminder of just how fragile the 'City of Lakes' can be.",
+        wiki: 'https://en.wikipedia.org/wiki/Lake_Pichola',
+        fee: 400,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Lake_Pichola.jpg/960px-Lake_Pichola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Lake_Pichola_Udaipur.jpg/960px-Lake_Pichola_Udaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Lake_Pichola_at_sunset%2C_Udaipur%2C_Rajasthan%2C_India.jpg/960px-Lake_Pichola_at_sunset%2C_Udaipur%2C_Rajasthan%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Boat_by_Lake_Pichola%2C_Udaipur.jpg/960px-Boat_by_Lake_Pichola%2C_Udaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/A_view_of_Lakes_and_Udaipur_City_Rajasthan_India_March_2015.jpg/960px-A_view_of_Lakes_and_Udaipur_City_Rajasthan_India_March_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'jag-mandir', name: 'Jag Mandir (Jagmandir Island Palace), Udaipur', day: 2, time: '12:30 PM', lat: 24.5672, lng: 73.6781,
+        desc: 'Ornate marble-and-sandstone island palace in the middle of Lake Pichola, reachable only by boat.',
+        highlight: "A young Prince Khurram — later Emperor Shah Jahan — took refuge here in 1623 while in revolt against his father; some historians think the island's domes, gardens, and marble courtyards influenced ideas he later carried into the Taj Mahal.",
+        wiki: 'https://en.wikipedia.org/wiki/Jag_Mandir',
+        fee: 600,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Jag_Mandir_Palace.jpg/960px-Jag_Mandir_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Jag_Mandir%2C_Udaipur%2C_20191207_1428_7201.jpg/960px-Jag_Mandir%2C_Udaipur%2C_20191207_1428_7201.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Udaipur%2C_India%2C_Jag_Mandir_Palace.jpg/960px-Udaipur%2C_India%2C_Jag_Mandir_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Udaipur%2C_India%2C_Jag_Mandir_Palace%2C_Fountains.jpg/960px-Udaipur%2C_India%2C_Jag_Mandir_Palace%2C_Fountains.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Jag_Mandir_Palace_from_above%2C_on_Lake_Pichola%2C_Udaipur.jpg/960px-Jag_Mandir_Palace_from_above%2C_on_Lake_Pichola%2C_Udaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'bagore-ki-haveli', name: 'Bagore Ki Haveli, Udaipur', day: 2, time: '4:00 PM', lat: 24.5797, lng: 73.68,
+        desc: '18th-century lakeside mansion turned museum, famous for its evening folk-dance and puppet performances.',
+        highlight: 'The haveli has 138 rooms, corridors, and courtyards packed into one waterfront mansion — its most photographed corner is a wall mosaic of two peacocks made entirely from colored glass, commissioned by the Mewar prime minister who built the house for himself.',
+        wiki: 'https://en.wikipedia.org/wiki/Bagore_Ki_Haveli',
+        fee: 60,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Udaipur_Bagore_ki_Haveli_Front_View.jpg/960px-Udaipur_Bagore_ki_Haveli_Front_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Bagore_Ki_Haveli%2C_Udaipur%2C_20191207_0651_7066.jpg/960px-Bagore_Ki_Haveli%2C_Udaipur%2C_20191207_0651_7066.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Fresco%2C_Bagore_Ki_Haveli%2C_Udaipur%2C_20191207_0650_7064.jpg/960px-Fresco%2C_Bagore_Ki_Haveli%2C_Udaipur%2C_20191207_0650_7064.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Backside_view_of_Bagore_ki_Haveli_%28Udaipur%29.jpg/960px-Backside_view_of_Bagore_ki_Haveli_%28Udaipur%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Udaipur_Moon_Rising_in_the_courtyard_of_Bagore_ki_Haveli.jpg/960px-Udaipur_Moon_Rising_in_the_courtyard_of_Bagore_ki_Haveli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'gangaur-ghat', name: 'Gangaur Ghat, Udaipur', day: 2, time: '5:15 PM', lat: 24.5799, lng: 73.6817,
+        desc: "Busy lakefront steps beside Bagore Ki Haveli, the ceremonial finish line for Udaipur's Gangaur festival procession.",
+        highlight: "Twice a month, on Jal-Jhulni Ekadashi, locals gather here to gently swing idols of the infant Krishna over the waters of Lake Pichola — a quieter ritual most tourists never hear about, overshadowed by the ghat's famous spring Gangaur crowds.",
+        wiki: 'https://en.wikipedia.org/wiki/Gangaur_Ghat',
+        fee: 0,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Udaipur_Gangaur_Ghat.jpg/960px-Udaipur_Gangaur_Ghat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Gangaur_Ghat%2CUdaipur.jpg/960px-Gangaur_Ghat%2CUdaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Gangaur_Ghat_on_the_Banks_of_Lake_pichola.jpg/960px-Gangaur_Ghat_on_the_Banks_of_Lake_pichola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Entrance_Gate_of_the_Gangaur_Ghat.jpg/960px-Entrance_Gate_of_the_Gangaur_Ghat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Night_view_of_gangaur_ghat.jpg/960px-Night_view_of_gangaur_ghat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'ambrai-ghat', name: 'Ambrai Ghat, Udaipur', day: 2, time: '6:30 PM', lat: 24.5775, lng: 73.6779,
+        desc: "Quiet waterfront terrace directly facing City Palace across the lake, considered Udaipur's finest sunset spot.",
+        highlight: "Unlike most of Udaipur's ghats, Ambrai looks straight across the water at the City Palace and Lake Palace rather than alongside them — which is exactly why photographers and rooftop cafes cluster here at golden hour for the classic postcard shot.",
+        wiki: 'https://en.wikipedia.org/wiki/Ambrai_Ghat',
+        fee: 0,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Ambrai_ghat.jpg/960px-Ambrai_ghat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Ambrai_ghat_at_evening.jpg/960px-Ambrai_ghat_at_evening.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Ambrai_Ghat_Night_Life.jpg/960px-Ambrai_Ghat_Night_Life.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Radhe-krishna_paiting_ambrai_ghat.jpg/960px-Radhe-krishna_paiting_ambrai_ghat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      // Day 3 (31 Aug) — Udaipur Lakes & Hills
+      { id: 'bahubali', name: 'Bahubali Hills', day: 3, time: '6:00 AM', lat: 24.6125, lng: 73.6873,
+        desc: 'A rocky hilltop viewpoint above Badi Lake, popular for sweeping Aravalli sunrise and sunset views.',
+        highlight: "There's no temple or monument here at all — it's just a bare granite hillside that locals turned into Udaipur's favourite free-form sunset spot, with the entry fee still collected by the village panchayat rather than any tourism department.",
+        fee: 10,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Bahubali_Hills%2C_Udaipur.jpg/960px-Bahubali_Hills%2C_Udaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/View_from_Bahubali_Hills.png/960px-View_from_Bahubali_Hills.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Aerial_View_of_Bahubali_Hill_and_Badi_Lake.jpg/960px-Aerial_View_of_Bahubali_Hill_and_Badi_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'badilake', name: 'Badi Lake', day: 3, time: '7:15 AM', lat: 24.616105, lng: 73.622127,
+        desc: 'Serene artificial lake ringed by hills, quieter and less crowded than Udaipur\'s more famous lakes.',
+        highlight: 'It was built in 1652-1680 as pure famine relief — Maharana Raj Singh I commissioned it to give work to drought-hit villagers, then named it Jiyan Sagar after his own mother; three centuries later it was still bailing Udaipur out, supplying the city\'s drinking water through the severe drought of 1973.',
+        wiki: 'https://en.wikipedia.org/wiki/Lake_Badi',
+        fee: 0,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Badi_Lake.jpg/960px-Badi_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Badi_Lake_Udaipur.jpg/960px-Badi_Lake_Udaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Lake_Badi%2CUdaipur.jpg/960px-Lake_Badi%2CUdaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Sajjangarh_Wilde_Life_Sanctuary_View_from_Badi_Lake.jpg/960px-Sajjangarh_Wilde_Life_Sanctuary_View_from_Badi_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'saheliyon', name: 'Saheliyon Ki Bari', day: 3, time: '9:15 AM', lat: 24.60278, lng: 73.68528,
+        desc: "Ornate royal garden of fountains, lotus pools, and marble elephants built for the queen's attendants.",
+        highlight: 'Built between 1710 and 1734 for a very specific reason — the queen arrived at her wedding with 48 personal maids-in-waiting, and the king built this entire garden of fountains and marble kiosks just to give them somewhere pleasant to relax.',
+        wiki: 'https://en.wikipedia.org/wiki/Saheliyon-ki-Bari',
+        fee: 10,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Saheliyon_ki_Bari%2C_Udaipur.jpg/960px-Saheliyon_ki_Bari%2C_Udaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Elephant_shaped_fountain-Sahelion_Ki_Bari%2C_Udaipur.jpg/960px-Elephant_shaped_fountain-Sahelion_Ki_Bari%2C_Udaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Fountain_in_Saheliyo_ki_bari.jpg/960px-Fountain_in_Saheliyo_ki_bari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Garden_view_of_Saheliyon-ki-Bari%2C_Udaipur.jpg/960px-Garden_view_of_Saheliyon-ki-Bari%2C_Udaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Udaipur-Sahelion_Ki_Bari-05-Lotus_pond-20131013.jpg/960px-Udaipur-Sahelion_Ki_Bari-05-Lotus_pond-20131013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'fatehsagar', name: 'Fateh Sagar Lake', day: 3, time: '11:00 AM', lat: 24.6, lng: 73.67,
+        desc: 'Broad hillside reservoir with three islands, framed by the Aravallis, popular for boating and sunset.',
+        highlight: "The lake failed once already — Maharana Jai Singh's original 1678 dam burst in floods, so two centuries later Maharana Fateh Singh rebuilt it and named the new embankment the 'Connaught Dam' after a visiting British royal duke, folding a colonial photo-op into a Rajput engineering fix.",
+        wiki: 'https://en.wikipedia.org/wiki/Fateh_Sagar_Lake',
+        fee: 0,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Fateh_Sagar_Lake.jpg/960px-Fateh_Sagar_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Sunset_over_Fateh_Sagar%2C_Udaipur_%28S1110471%29.jpg/960px-Sunset_over_Fateh_Sagar%2C_Udaipur_%28S1110471%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Nehru_Garden_%28Udaipur%29.jpg/960px-Nehru_Garden_%28Udaipur%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Fatah_sagar_boat_in_winter.jpg/960px-Fatah_sagar_boat_in_winter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Fateh_sagar_lake_View_from_Moti_Magri_Udaipur.jpg/960px-Fateh_sagar_lake_View_from_Moti_Magri_Udaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'sajjangarh', name: 'Sajjangarh Fort (Monsoon Palace)', day: 3, time: '3:30 PM', lat: 24.594, lng: 73.639,
+        desc: "Hilltop palace built to watch monsoon clouds roll in, with the best panoramic sunset views over Udaipur's lakes.",
+        highlight: 'It was originally meant to be a nine-storey astronomical observatory, but Maharana Sajjan Singh died at just 26 after only ten years on the throne, leaving it unfinished — his successor scaled the plan back and turned it into the monsoon retreat and hunting lodge you see today, later cast as the villain\'s lair in the 1983 Bond film Octopussy.',
+        wiki: 'https://en.wikipedia.org/wiki/Sajjangarh_Fort',
+        fee: 120,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Sajjangarh_Monsoon_Palace_at_dusk%2C_Udaipur%2C_Rajasthan%2C_India.jpg/960px-Sajjangarh_Monsoon_Palace_at_dusk%2C_Udaipur%2C_Rajasthan%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Sajjangarh-_monsoon_palace_01.jpg/960px-Sajjangarh-_monsoon_palace_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Sajjangarh_palace.jpg/960px-Sajjangarh_palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Monsoon_Palace_%28cropped%29.jpg/960px-Monsoon_Palace_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Sajjangarh_fort%2C_Udaipur.jpg/960px-Sajjangarh_fort%2C_Udaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'doodhtalai', name: 'Doodh Talai', day: 3, time: '6:30 PM', lat: 24.5684, lng: 73.6848,
+        desc: "Small lakeside garden park beside Lake Pichola, home to Rajasthan's first musical fountain show.",
+        highlight: 'Its musical fountain — set to lights and Bollywood/classical tracks each evening — was the very first one built anywhere in Rajasthan, and the same park doubles as the base station for the Karni Mata ropeway, so the sunset view here comes with a built-in soundtrack.',
+        fee: 0,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Doodh_Talai_Lake_%2851731096664%29.jpg/960px-Doodh_Talai_Lake_%2851731096664%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/DoodhTalaiLakeEvening.jpg/960px-DoodhTalaiLakeEvening.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Dudh_Talai_Udaipur.jpg/960px-Dudh_Talai_Udaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/DoodhTalai.jpg/960px-DoodhTalai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'karnimata', name: 'Karni Mata Ropeway (Karni Mata Temple)', day: 3, time: '7:00 PM', lat: 24.56586, lng: 73.688305,
+        desc: 'Cable-car ride up Machla Magra hill to a hilltop temple with the widest panoramic view of Udaipur\'s lakes.',
+        highlight: "It was Rajasthan's very first ropeway when it opened in 2008, built by a private businessman rather than the state government, and its cabin covers just 387 metres of cable in about 4 minutes — one of the shortest ropeway rides in India, yet it clears Pichola, Fateh Sagar, the City Palace and Sajjangarh Fort in a single sweep.",
+        wiki: 'https://en.wikipedia.org/wiki/Karni_Mata,_Udaipur',
+        fee: 117,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/KarniMata.jpg/960px-KarniMata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/KarniMata_SideRoof.jpg/960px-KarniMata_SideRoof.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Sunset_view_from_karni_mata_temple_in_udaipur.jpg/960px-Sunset_view_from_karni_mata_temple_in_udaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Way_to_the_god_%28_no_special_effects%29.jpg/960px-Way_to_the_god_%28_no_special_effects%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'hathipol', name: 'Hathi Pol Bazaar', day: 3, time: '7:45 PM', lat: 24.5866733, lng: 73.6877918,
+        desc: 'Bustling old-city market at one of Udaipur\'s historic city-wall gates, known for antiques, textiles, and jewellery.',
+        highlight: 'Hathipole was originally just one of seven gates in Udaipur\'s old fortified city wall (the Parkota), alongside gates like Surajpole and Chandpole — the wall is largely gone now, but the gate\'s name stuck to the sprawling handicraft-and-antiques market that grew up around it.',
+        wiki: 'https://en.wikipedia.org/wiki/Hathipole_(Udaipur)',
+        fee: 0,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/b/b6/Front_view_of_the_Hathi_Pol%2C_Udaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled'
+        ] },
+      // Day 4 (1 Sep) — Chittorgarh day trip
+      { id: 'chittorgarh-fort', name: 'Chittorgarh Fort', day: 4, time: '10:30 AM', lat: 24.8863, lng: 74.647,
+        desc: 'Massive UNESCO-listed hill fort spanning 700 acres, the ancient seat of Mewar\'s Rajput kings.',
+        highlight: "Rudyard Kipling is said to have drawn on this fort's ruins for the 'Cold Lairs' setting in The Jungle Book after visiting in 1887 — real siege history that reads like myth, including three separate mass jauhars between 1303 and 1568.",
+        wiki: 'https://en.wikipedia.org/wiki/Chittor_Fort',
+        fee: 40,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Chittorgarh_Fort_Panorama.jpg/960px-Chittorgarh_Fort_Panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Chittaur_Fort_a_view_from_the_main_approach_road.jpg/960px-Chittaur_Fort_a_view_from_the_main_approach_road.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Chittaur_fort-1.jpg/960px-Chittaur_fort-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Fort_Chittaurgarh2.jpg/960px-Fort_Chittaurgarh2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Chittorgarh_fort_ruins.jpg/960px-Chittorgarh_fort_ruins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'rana-kumbha-palace', name: 'Rana Kumbha Palace', day: 4, time: '10:45 AM', lat: 24.8918, lng: 74.6436,
+        desc: 'Sprawling ruined palace complex near the entrance, the oldest and largest royal residence inside the fort.',
+        highlight: 'This is where Maharana Udai Singh — future founder of Udaipur — was born; when assassins came for the infant prince, his nursemaid Panna Dhai reportedly smuggled him out hidden in a fruit basket and put her own son in the royal cradle in his place.',
+        fee: 0,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Chittorgarh-Rana_Kumbha_Palace-01-20131014.jpg/960px-Chittorgarh-Rana_Kumbha_Palace-01-20131014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Chittorgarh-Rana_Kumbha_Palace-02-20131014.jpg/960px-Chittorgarh-Rana_Kumbha_Palace-02-20131014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Chittorgarh-Rana_Kumbha_Palace-04-Tower-20131014.jpg/960px-Chittorgarh-Rana_Kumbha_Palace-04-Tower-20131014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Kumbha_palace%2C_chittorgarh.jpg/960px-Kumbha_palace%2C_chittorgarh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Rana_Kumbha_Palace.jpg/960px-Rana_Kumbha_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'vijay-stambh', name: 'Vijay Stambh (Victory Tower)', day: 4, time: '11:30 AM', lat: 24.8878, lng: 74.6453,
+        desc: 'Nine-storey, 37-metre victory tower built by Rana Kumbha to mark his 1440s military triumph over Malwa.',
+        highlight: 'The battle it commemorates ended with the defeated Sultan of Malwa, Mahmud Khilji, held captive inside the fort for six months before Rana Kumbha released him — and despite being a Hindu Vishnu tower, its summit carries a carved image of the Jain goddess Padmavati.',
+        wiki: 'https://en.wikipedia.org/wiki/Vijay_Stambh',
+        fee: 0,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Vijaya_Stambha%2C_Chittorgarh_2011-12-14_9.jpg/960px-Vijaya_Stambha%2C_Chittorgarh_2011-12-14_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Vijaya_stambha1.jpg/960px-Vijaya_stambha1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/An_ancient_tower_in_Chittordgargh.jpg/960px-An_ancient_tower_in_Chittordgargh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Chitaurghar_%2822%29.jpg/960px-Chitaurghar_%2822%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/5/5e/Chittaur_Fort_Victory_Tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled'
+        ] },
+      { id: 'meera-temple', name: 'Meera Temple', day: 4, time: '12:15 PM', lat: 24.8904, lng: 74.645,
+        desc: 'Modest temple beside Kumbha Shyam Temple where the mystic poet-saint Meera Bai worshipped Krishna.',
+        highlight: 'Legend holds that Meera Bai survived at least two murder attempts ordered by her own royal in-laws here, including a cup of poison she is said to have drunk unharmed — centuries later her devotional bhajans to Krishna are still sung across India.',
+        fee: 0,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Rajasthan-Chittoregarh_50.jpg/960px-Rajasthan-Chittoregarh_50.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Meera_temple_Rajasthan.jpg/960px-Meera_temple_Rajasthan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Meerabai_Temple.jpg/960px-Meerabai_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Mirabai_Temple_-_Chittor_Fort_-_Rajasthan_-_DSC_4631.jpg/960px-Mirabai_Temple_-_Chittor_Fort_-_Rajasthan_-_DSC_4631.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/0/0f/Meera_Temple%2C_Chittorgarh_Fort%2C_Rajasthan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled'
+        ] },
+      { id: 'kirti-stambh', name: 'Kirti Stambh (Tower of Fame)', day: 4, time: '12:35 PM', lat: 24.8922, lng: 74.65,
+        desc: 'Slender 22-metre, seven-storey Jain tower dedicated to the first Tirthankara, older than the fort\'s famous Vijay Stambh.',
+        highlight: 'It was funded not by a king but by a wealthy Jain merchant, Jeeja Bhagerwala, in the 12th century — and for nearly three centuries afterward it served as the seat of a line of resident Jain religious leaders (Bhattarakas).',
+        wiki: 'https://en.wikipedia.org/wiki/Kirti_Stambh',
+        fee: 0,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/KIRTI_STAMBH_CHITTAURGARH_FORT_20150701.jpg/960px-KIRTI_STAMBH_CHITTAURGARH_FORT_20150701.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Chittor_Fort_-_Chittorgarh_-_Rajasthan_-_001.jpg/960px-Chittor_Fort_-_Chittorgarh_-_Rajasthan_-_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Intricate_Jain_carvings_on_Kirti_Stambha.jpg/960px-Intricate_Jain_carvings_on_Kirti_Stambha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Kirti_Stambha%2C_Chittorgarh_2020-10-18.jpg/960px-Kirti_Stambha%2C_Chittorgarh_2020-10-18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/b/ba/Kirti_Stambha_-_General_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled'
+        ] },
+      { id: 'padmini-palace', name: 'Padmini Palace', day: 4, time: '2:00 PM', lat: 24.8792, lng: 74.6454,
+        desc: 'Three-storey white palace ringed by a lotus-filled water moat, linked to the legendary queen Rani Padmini.',
+        highlight: 'Local legend says Sultan Alauddin Khilji was permitted to glimpse Rani Padmini only as a reflection in a mirror placed inside this palace — and that single indirect glance is said to have triggered his 1303 siege of Chittor.',
+        fee: 0,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Padmini_Palace_-_Chittorgarh_Fort_-_panoramio.jpg/960px-Padmini_Palace_-_Chittorgarh_Fort_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Padmini_palace%2C_Chittorgarh_fort.jpg/960px-Padmini_palace%2C_Chittorgarh_fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Padmini_Palace%2C_Chittorgarh%2C_Rajasthan.jpg/960px-Padmini_Palace%2C_Chittorgarh%2C_Rajasthan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Rani_Padmini_Mahal_-_Chittorgarh_Fort.jpg/960px-Rani_Padmini_Mahal_-_Chittorgarh_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Interiors_of_Padmini_Palace.jpg/960px-Interiors_of_Padmini_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'kalika-mata-temple', name: 'Kalika Mata Temple', day: 4, time: '2:45 PM', lat: 24.8812, lng: 74.6442,
+        desc: '8th-century temple originally built for sun-worship, later rededicated to the goddess Kalika.',
+        highlight: 'It began life as a Surya (Sun God) temple built by Bappa Rawal; after being damaged in the 1303 sack of Chittor it was rebuilt under Rana Kumbha, then rededicated entirely to Kalika Mata in the 14th century — two completely different deities across 600 years in the same stone walls.',
+        fee: 0,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Kalika_Mata_Temple%2C_Chittorgarh_Fort.jpg/960px-Kalika_Mata_Temple%2C_Chittorgarh_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/9/91/Chittorgarh%2C_Kalikamata-Tempel_%281999%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Chittorgarh%2C_Kalikamata-Tempel%2C_Detail_2_%281999%29.jpg/960px-Chittorgarh%2C_Kalikamata-Tempel%2C_Detail_2_%281999%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Kalika_Mata_Temple_Chittorgarh_%28by_%40kalikamatachittor%29.jpg/960px-Kalika_Mata_Temple_Chittorgarh_%28by_%40kalikamatachittor%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+        ] },
+      { id: 'gaumukh-reservoir', name: 'Gaumukh Reservoir', day: 4, time: '3:30 PM', lat: 24.8865, lng: 74.6446,
+        desc: 'Perennial spring-fed reservoir on the fort\'s western edge, named for its cow-mouth-shaped stone water spout.',
+        highlight: "Water still trickles continuously from a carved stone 'cow's mouth' into the tank and is believed to never run dry — it was one of the fort's key water sources, which mattered enormously through months-long sieges.",
+        fee: 0,
+        imgs: [
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Chittorgarh-Gau_Mukh_Kund-01-20131014.jpg/960px-Chittorgarh-Gau_Mukh_Kund-01-20131014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Chittorgarh-Gau_Mukh_Kund-02-20131014.jpg/960px-Chittorgarh-Gau_Mukh_Kund-02-20131014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Gau_Mukh_Kund_-_Chittor_Fort_-_Rajasthan_-DSC_4568.jpg/960px-Gau_Mukh_Kund_-_Chittor_Fort_-_Rajasthan_-DSC_4568.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Gaumukh_Reservoir_-_Chittor_Fort_-_Rajasthan_-_DSC_4519.jpg/960px-Gaumukh_Reservoir_-_Chittor_Fort_-_Rajasthan_-_DSC_4519.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Gaumukh_Reservoir_-_Chittorgarh_Fort_%288043101308%29.jpg/960px-Gaumukh_Reservoir_-_Chittorgarh_Fort_%288043101308%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
         ] }
     ];
 
@@ -1313,92 +1425,106 @@
       return 'data:image/svg+xml,' + encodeURIComponent(svg);
     }
 
-    // Capped budget (for two): breakfast ≤ ₹500, lunch ≤ ₹1,000, dinner ≤ ₹1,000
-    // Real, well-known, long-running Jaipur places — chosen to stay under those caps.
-    // No free-licensed photos exist for these (private businesses, not on Wikimedia Commons),
-    // so each gets a generated placeholder icon-card rather than a fabricated photo.
+    // Capped budget (for two): breakfast ≤ ₹500, lunch/dinner ≤ ₹1,000.
+    // Real, currently-operating Udaipur/Chittorgarh restaurants, cross-checked via web search
+    // and geocoded where possible. No free-licensed photos exist for these (private businesses,
+    // not on Wikimedia Commons), so each gets a generated placeholder icon-card.
     const meals = [
-      { id: 'd1-dinner', day: 1, type: 'Dinner', icon: '🍽️', time: '7:30 PM',
-        name: 'Peacock Rooftop, Hotel Pearl Palace', lat: 26.9182, lng: 75.8158,
-        note: 'Arrival-night dinner, authentic rooftop dining near Hathi Bhata', budget: '₹800–1,000 for two', costEst: 900 },
-      { id: 'd2-breakfast', day: 2, type: 'Breakfast', icon: '🍳', time: '7:00 AM',
-        name: 'Rawat Mishthan Bhandar', lat: 26.9196, lng: 75.8067,
-        note: 'Iconic pyaaz kachori breakfast spot, Sindhi Camp', budget: '₹150–300 for two', costEst: 225 },
+      { id: 'd1-dinner', day: 1, type: 'Dinner', icon: '🍽️', time: '8:00 PM',
+        name: 'Hotel Vrajraj Palace (Rooftop)', lat: 24.575, lng: 73.715,
+        note: 'Popular pure-veg rooftop restaurant in Hiran Magri — easy first-night dinner after the long drive in.', budget: '₹800–1,000 for two', costEst: 900 },
+      { id: 'd2-breakfast', day: 2, type: 'Breakfast', icon: '🍳', time: '7:30 AM',
+        name: 'Jagdish Shree Restaurant', lat: 24.5807120, lng: 73.6846434,
+        note: 'Old-city breakfast spot right opposite Jagdish Temple — poha, samosa chaat, kachori.', budget: '₹200–300 for two', costEst: 250 },
       { id: 'd2-lunch', day: 2, type: 'Lunch', icon: '🍛', time: '1:00 PM',
-        name: 'Handi Restaurant', lat: 26.9095, lng: 75.8181,
-        note: 'Famous for Rajasthani & Mughlai kebabs, Sanganeri Gate', budget: '₹800–1,000 for two', costEst: 900 },
+        name: 'Jaiwana Haveli', lat: 24.5792172, lng: 73.6825615,
+        note: 'Lal Ghat rooftop with direct palace/lake views — Indian, Chinese & Continental.', budget: '₹800–1,000 for two', costEst: 900 },
       { id: 'd2-dinner', day: 2, type: 'Dinner', icon: '🍽️', time: '7:30 PM',
-        name: 'Natraj Restaurant', lat: 26.9147, lng: 75.8085,
-        note: 'Long-running vegetarian favourite on MI Road', budget: '₹700–900 for two', costEst: 800 },
+        name: 'Natraj Dining Hall & Restaurant', lat: 24.5720379, lng: 73.6996002,
+        note: 'Decades-old unlimited Rajasthani/Gujarati thali institution near City Station Road.', budget: '₹600–800 for two', costEst: 700 },
       { id: 'd3-breakfast', day: 3, type: 'Breakfast', icon: '🍳', time: '8:00 AM',
-        name: 'Laxmi Mishthan Bhandar (LMB)', lat: 26.9214, lng: 75.8258,
-        note: 'Heritage sweets & thali counter since 1954, Johari Bazaar', budget: '₹300–500 for two', costEst: 400 },
-      { id: 'd3-lunch', day: 3, type: 'Lunch', icon: '🍛', time: '1:00 PM',
-        name: 'Four Seasons Restaurant', lat: 26.9067, lng: 75.8021,
-        note: 'Well-loved thali institution in C Scheme, near Albert Hall', budget: '₹800–1,000 for two', costEst: 900 },
-      { id: 'd3-dinner', day: 3, type: 'Dinner', icon: '🍽️', time: '7:00 PM',
-        name: 'Peacock Rooftop, Hotel Pearl Palace', lat: 26.9182, lng: 75.8158,
-        note: 'Final Jaipur dinner before heading to the station', budget: '₹800–1,000 for two', costEst: 900 }
+        name: 'Bottegaa Cafe', lat: 24.596, lng: 73.685,
+        note: 'Hearty breakfast & coffee near Fateh Sagar Lake.', budget: '₹400–500 for two', costEst: 450 },
+      { id: 'd3-lunch', day: 3, type: 'Lunch', icon: '🍛', time: '1:30 PM',
+        name: 'Shahi Bagh Restaurant', lat: 24.596, lng: 73.686,
+        note: 'Family restaurant on Rani Road near Fateh Sagar — Indian, Chinese & Continental.', budget: '₹800–1,000 for two', costEst: 900 },
+      { id: 'd3-dinner', day: 3, type: 'Dinner', icon: '🍽️', time: '8:45 PM',
+        name: "Jheel's Ginger Coffee Bar & Bakery", lat: 24.5822246, lng: 73.6818898,
+        note: 'Multi-floor lakeside cafe on Gangaur Ghat Marg — wood-fired pizzas, ginger coffee, rooftop Pichola views.', budget: '₹700–900 for two', costEst: 800 },
+      { id: 'd4-breakfast', day: 4, type: 'Breakfast', icon: '🍳', time: '7:00 AM',
+        name: 'Meenakshi Restaurant', lat: 24.565, lng: 73.718,
+        note: 'Quick North Indian breakfast near the stay before the drive out to Chittorgarh.', budget: '₹250–350 for two', costEst: 300 },
+      { id: 'd4-lunch', day: 4, type: 'Lunch', icon: '🍛', time: '1:00 PM',
+        name: 'Gangour Restaurant', lat: 24.8864176, lng: 74.6421069,
+        note: 'Right at the Chittorgarh Fort entrance — authentic Rajasthani dal-bati-churma thali.', budget: '₹600–800 for two', costEst: 700 },
+      { id: 'd4-dinner', day: 4, type: 'Dinner', icon: '🍽️', time: '8:00 PM',
+        name: 'Millets of Mewar', lat: 24.5793215, lng: 73.6838279,
+        note: 'Millet-based, 100% vegetarian Mewari thalis near Lal Ghat — a fitting last full Udaipur dinner.', budget: '₹800–1,000 for two', costEst: 900 },
+      { id: 'd5-breakfast', day: 5, type: 'Breakfast', icon: '🍳', time: '7:00 AM',
+        name: 'Ark-juSTa Rajputana', lat: 24.565, lng: 73.718,
+        note: 'Filling Rajasthani/North Indian breakfast near the stay before the long drive home.', budget: '₹300–400 for two', costEst: 350 }
     ];
     meals.forEach(m => { m.imgs = [placeholderPhoto(m.icon, m.name)]; });
     function mealById(id) { return meals.find(m => m.id === id); }
 
-    // Stay: Spree Hotel Jaipur, Bani Park (Madho Singh Road) — booked both nights via Skyscanner,
-    // 2026-08-28 to 2026-08-30, ~₹6,053 total for 2 nights (1 double room). No free-licensed photo
-    // exists for this hotel, so it gets the same generated placeholder treatment as the restaurants.
-    // Coordinates geocoded from the street address (Madho Singh Rd, Bani Park) via OpenStreetMap.
-    const HOTEL = { name: 'Spree Hotel Jaipur', lat: 26.92857, lng: 75.79330, totalCost: 6053 };
+    // Stay: Kutumb Kesari homestay, 132 B, Sector 9, Hiran Magri, Udaipur — 4 nights (29 Aug–2 Sep).
+    // Address geocoded via OpenStreetMap Nominatim (accurate to within a few hundred metres of the
+    // exact plot). Nightly rate is an estimate (~₹2,500) triangulated from comparable Hiran Magri
+    // homestay/guesthouse listings — no single authoritative booking price was found. No free-licensed
+    // photo exists for this property, so it gets the same generated placeholder treatment as the restaurants.
+    const HOTEL = { name: 'Kutumb Kesari', lat: 24.5646173, lng: 73.7198173, perNight: 2500 };
     const stays = [
-      { id: 'stay-n1', day: 1, night: 1, time: 'Check-in · ~6:45 PM', icon: '🏨',
-        name: 'Spree Hotel Jaipur', lat: HOTEL.lat, lng: HOTEL.lng,
-        note: 'Bani Park, Madho Singh Road · Night 1 of 2', budget: '≈₹6,053 total for 2 nights (Skyscanner)',
-        costEst: Math.round(HOTEL.totalCost / 2) },
-      { id: 'stay-n2', day: 2, night: 2, time: 'Back at the hotel · ~9:00 PM', icon: '🏨',
-        name: 'Spree Hotel Jaipur', lat: HOTEL.lat, lng: HOTEL.lng,
-        note: 'Bani Park, Madho Singh Road · Night 2 of 2', budget: '≈₹6,053 total for 2 nights (Skyscanner)',
-        costEst: HOTEL.totalCost - Math.round(HOTEL.totalCost / 2) }
+      { id: 'stay-n1', day: 1, night: 1, time: 'Check-in · ~5:30 PM', icon: '🏡',
+        name: 'Kutumb Kesari', lat: HOTEL.lat, lng: HOTEL.lng,
+        note: '132 B, Sector 9, Hiran Magri, Udaipur · Night 1 of 4', budget: '≈₹2,500/night (estimate)', costEst: HOTEL.perNight },
+      { id: 'stay-n2', day: 2, night: 2, time: 'Back at the stay · evening', icon: '🏡',
+        name: 'Kutumb Kesari', lat: HOTEL.lat, lng: HOTEL.lng,
+        note: '132 B, Sector 9, Hiran Magri, Udaipur · Night 2 of 4', budget: '≈₹2,500/night (estimate)', costEst: HOTEL.perNight },
+      { id: 'stay-n3', day: 3, night: 3, time: 'Back at the stay · evening', icon: '🏡',
+        name: 'Kutumb Kesari', lat: HOTEL.lat, lng: HOTEL.lng,
+        note: '132 B, Sector 9, Hiran Magri, Udaipur · Night 3 of 4', budget: '≈₹2,500/night (estimate)', costEst: HOTEL.perNight },
+      { id: 'stay-n4', day: 4, night: 4, time: 'Back at the stay · evening', icon: '🏡',
+        name: 'Kutumb Kesari', lat: HOTEL.lat, lng: HOTEL.lng,
+        note: '132 B, Sector 9, Hiran Magri, Udaipur · Night 4 of 4', budget: '≈₹2,500/night (estimate)', costEst: HOTEL.perNight }
     ];
     stays.forEach(s => { s.imgs = [placeholderPhoto(s.icon, s.name, '#dbe4ef')]; });
     function stayById(id) { return stays.find(s => s.id === id); }
 
-    // Transit: Jaipur Junction railway station — one event for arrival (28 Aug), one for departure (30 Aug).
-    // Coordinates from OpenStreetMap (exact railway-station node, not geocoded from a street address).
-    // Real photos (unlike the restaurants/hotel, a major station is a public landmark with free-licensed
-    // photos on Wikimedia Commons — verified via Category:Jaipur Junction railway station).
-    const STATION_IMGS = [
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Jaipur_03-2016_30_Jaipur_railway_station.jpg/960px-Jaipur_03-2016_30_Jaipur_railway_station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Jaipur_03-2016_31_Jaipur_railway_station.jpg/960px-Jaipur_03-2016_31_Jaipur_railway_station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Jaipur_03-2016_32_Jaipur_railway_station.jpg/960px-Jaipur_03-2016_32_Jaipur_railway_station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Jaipur_Junction_platform_scene%2C_2008_%281%29.JPG/960px-Jaipur_Junction_platform_scene%2C_2008_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Jaipur_Junction_platform_scene%2C_2008_%285%29.JPG/960px-Jaipur_Junction_platform_scene%2C_2008_%285%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
-    ];
-    const STATION = { name: 'Jaipur Junction Railway Station', lat: 26.92079, lng: 75.78665 };
-    const transit = [
-      { id: 'transit-arrival', day: 1, time: '5:50 PM', icon: '🚆',
-        name: 'Arrive at Jaipur Junction', lat: STATION.lat, lng: STATION.lng,
-        note: 'Train 20939 pulls in — trip officially begins here', budget: null },
-      { id: 'transit-departure', day: 3, time: '10:30–10:45 PM', icon: '🚉',
-        name: 'Arrive at Jaipur Junction (for departure)', lat: STATION.lat, lng: STATION.lng,
-        note: 'Comfortable buffer before the 11:55 PM return train', budget: null }
-    ];
-    transit.forEach(t => { t.imgs = STATION_IMGS; });
-    function transitById(id) { return transit.find(t => t.id === id); }
+    // Home: Valmiki Ashram Shala, Semarvav (Talala taluka, Gir Somnath district, Gujarat).
+    // The village itself has no mapped node on OpenStreetMap/Nominatim/Overpass, so coordinates are
+    // Talala town centre (the taluka headquarters, a few km away) used as the nearest reliable proxy.
+    const HOME = { name: 'Valmiki Ashram Shala, Semarvav', lat: 21.0560298, lng: 70.5303798 };
+    const CHITTOR_POINT = { name: 'Chittorgarh Fort', lat: 24.8863, lng: 74.647 };
 
-    // Trains: fixed, real transport constraints for this trip — never recalculated or invented.
-    const AHMEDABAD_STATION = { name: 'Ahmedabad Junction', lat: 23.02633, lng: 72.60100 };
-    const trains = [
-      { id: 'train-out', day: 1, icon: '🚆',
-        routeLabel: 'Ahmedabad → Jaipur', number: '20939', name: 'Sabarmati–Sultanpur SF',
-        date: '28 Aug 2026', depTime: '8:50 AM', depLabel: 'Ahmedabad',
-        arrTime: '5:50 PM', arrLabel: 'Jaipur', duration: '~9 hrs',
-        from: AHMEDABAD_STATION, to: STATION },
-      { id: 'train-ret', day: 3, icon: '🚆',
-        routeLabel: 'Jaipur → Ahmedabad', number: '12958', name: 'Swarna Jayanti Rajdhani',
-        date: '30 Aug 2026', depTime: '11:55 PM', depLabel: 'Jaipur',
-        arrTime: '8:05 AM · 31 Aug', arrLabel: 'Ahmedabad / Sabarmati', duration: '~8 hr 10 min',
-        from: STATION, to: AHMEDABAD_STATION }
+    // Drives: fixed, real transport legs for this trip (own car, not train).
+    // Distance/duration for the long Semarvav↔Udaipur legs triangulated from converging real
+    // point-to-point road-distance data (Talala–Ahmedabad, Ahmedabad–Udaipur via NH48); given as a
+    // range since no routing engine was directly queryable. Udaipur↔Chittorgarh (~115 km via NH758)
+    // is well-established. No baked-in cost estimate — log actual fuel cost in the Costs tab;
+    // ballpark fuel ~₹3,300–4,300 one-way (15-18 km/l @ ₹95-100/l).
+    const drives = [
+      { id: 'drive-out', day: 1, icon: '🚗',
+        routeLabel: 'Semarvav → Udaipur', name: 'Own car',
+        date: '29 Aug 2026', depTime: '5:30 AM', depLabel: 'Semarvav (Talala, Gir Somnath)',
+        arrTime: '~5:30 PM', arrLabel: 'Udaipur (Kutumb Kesari)', duration: '~630 km · 11–12h incl. stops',
+        from: HOME, to: HOTEL },
+      { id: 'drive-chittor-out', day: 4, icon: '🚗',
+        routeLabel: 'Udaipur → Chittorgarh', name: 'Own car',
+        date: '1 Sep 2026', depTime: '7:45 AM', depLabel: 'Udaipur (Kutumb Kesari)',
+        arrTime: '~10:15 AM', arrLabel: 'Chittorgarh Fort', duration: '~115 km · 2.5h',
+        from: HOTEL, to: CHITTOR_POINT },
+      { id: 'drive-chittor-back', day: 4, icon: '🚗',
+        routeLabel: 'Chittorgarh → Udaipur', name: 'Own car',
+        date: '1 Sep 2026', depTime: '4:00 PM', depLabel: 'Chittorgarh Fort',
+        arrTime: '~6:30 PM', arrLabel: 'Udaipur (Kutumb Kesari)', duration: '~115 km · 2.5h',
+        from: CHITTOR_POINT, to: HOTEL },
+      { id: 'drive-ret', day: 5, icon: '🚗',
+        routeLabel: 'Udaipur → Semarvav', name: 'Own car',
+        date: '2 Sep 2026', depTime: '8:00 AM', depLabel: 'Udaipur (Kutumb Kesari)',
+        arrTime: '~8:00 PM', arrLabel: 'Semarvav (Talala, Gir Somnath)', duration: '~630 km · 11–12h incl. stops',
+        from: HOTEL, to: HOME }
     ];
-    function trainById(id) { return trains.find(t => t.id === id); }
+    function driveById(id) { return drives.find(d => d.id === id); }
 
     // ——— travel-time / distance / cost estimator ———
     // Straight-line distance between real coordinates, inflated for road routing, converted to a
@@ -1425,67 +1551,102 @@
 
     // ——— per-day master timeline (explicit order — train → transfer → hotel → meal → sightseeing → ...) ———
     function resolveEntity(id) {
-      return locations.find(l => l.id === id) || mealById(id) || stayById(id) || transitById(id) || null;
+      return locations.find(l => l.id === id) || mealById(id) || stayById(id) || null;
     }
     const timelineSteps = {
-      1: [ // 28 Aug — arrival evening
-        { kind: 'train', ref: 'train-out' },
-        { kind: 'transit', ref: 'transit-arrival' },
-        { kind: 'notice', icon: '🧳', title: 'Collect luggage & exit the station', text: '5:50–6:20 PM buffer to disembark, collect bags and reach the station exit.' },
-        { kind: 'travel', from: 'transit-arrival', to: 'stay-n1', mode: 'cab' },
+      1: [ // 29 Aug — depart Semarvav, arrive Udaipur
+        { kind: 'notice', icon: '🌄', title: 'Early start', text: "Depart Semarvav by ~5:30 AM to make Udaipur by evening — it's a long haul (~630 km), so an early start keeps the drive comfortable and daylight on your side." },
+        { kind: 'drive', ref: 'drive-out' },
+        { kind: 'notice', icon: '⛽', title: 'En-route stops', text: 'Budget 2-3 short breaks along the way (fuel, food, rest) — Ahmedabad and Himmatnagar are natural halfway points. Estimated one-way fuel cost: ~₹3,300–4,300 (excl. tolls).' },
         { kind: 'stay', ref: 'stay-n1' },
-        { kind: 'notice', icon: '🌆', title: 'Evening kept light', text: 'After a full travel day, no sightseeing is forced in tonight — freshen up and relax before dinner. Every planned monument is already covered in full on 29–30 Aug.' },
+        { kind: 'notice', icon: '🌆', title: 'Evening kept light', text: 'After a full day on the road, nothing is forced in tonight — freshen up and relax before dinner. Every planned sight is already covered in full on 30–31 Aug and 1 Sep.' },
         { kind: 'travel', from: 'stay-n1', to: 'd1-dinner', mode: 'auto' },
         { kind: 'meal', ref: 'd1-dinner' },
         { kind: 'travel', from: 'd1-dinner', to: 'stay-n1', mode: 'auto' }
       ],
-      2: [ // 29 Aug — full sightseeing day
+      2: [ // 30 Aug — Udaipur Old City
         { kind: 'meal', ref: 'd2-breakfast' },
-        { kind: 'travel', from: 'd2-breakfast', to: 'galta', mode: 'cab' },
-        { kind: 'location', ref: 'galta' },
-        { kind: 'travel', from: 'galta', to: 'patrika', mode: 'cab' },
-        { kind: 'location', ref: 'patrika' },
-        { kind: 'travel', from: 'patrika', to: 'amer', mode: 'cab' },
-        { kind: 'location', ref: 'amer' },
-        { kind: 'travel', from: 'amer', to: 'panna', mode: 'walk' },
-        { kind: 'location', ref: 'panna' },
-        { kind: 'travel', from: 'panna', to: 'd2-lunch', mode: 'auto' },
+        { kind: 'travel', from: 'd2-breakfast', to: 'citypalace-udaipur', mode: 'walk' },
+        { kind: 'location', ref: 'citypalace-udaipur' },
+        { kind: 'travel', from: 'citypalace-udaipur', to: 'jagdish-temple', mode: 'walk' },
+        { kind: 'location', ref: 'jagdish-temple' },
+        { kind: 'travel', from: 'jagdish-temple', to: 'lake-pichola', mode: 'walk' },
+        { kind: 'location', ref: 'lake-pichola' },
+        { kind: 'location', ref: 'jag-mandir' },
+        { kind: 'travel', from: 'jag-mandir', to: 'd2-lunch', mode: 'cab' },
         { kind: 'meal', ref: 'd2-lunch' },
-        { kind: 'travel', from: 'd2-lunch', to: 'jal', mode: 'cab' },
-        { kind: 'location', ref: 'jal' },
-        { kind: 'travel', from: 'jal', to: 'jaigarh', mode: 'cab' },
-        { kind: 'location', ref: 'jaigarh' },
-        { kind: 'travel', from: 'jaigarh', to: 'nahargarh', mode: 'cab' },
-        { kind: 'location', ref: 'nahargarh' },
-        { kind: 'travel', from: 'nahargarh', to: 'd2-dinner', mode: 'cab' },
+        { kind: 'travel', from: 'd2-lunch', to: 'bagore-ki-haveli', mode: 'walk' },
+        { kind: 'location', ref: 'bagore-ki-haveli' },
+        { kind: 'travel', from: 'bagore-ki-haveli', to: 'gangaur-ghat', mode: 'walk' },
+        { kind: 'location', ref: 'gangaur-ghat' },
+        { kind: 'travel', from: 'gangaur-ghat', to: 'ambrai-ghat', mode: 'auto' },
+        { kind: 'location', ref: 'ambrai-ghat' },
+        { kind: 'travel', from: 'ambrai-ghat', to: 'd2-dinner', mode: 'auto' },
         { kind: 'meal', ref: 'd2-dinner' },
         { kind: 'travel', from: 'd2-dinner', to: 'stay-n2', mode: 'cab' },
         { kind: 'stay', ref: 'stay-n2' }
       ],
-      3: [ // 30 Aug — final day + return train
-        { kind: 'notice', icon: '🧳', title: 'Checkout & luggage', text: 'Check out of Spree Hotel Jaipur this morning. Luggage stays at the reception (most hotels hold bags free for same-day guests) — you\'ll swing back to collect it this evening before heading to the station.' },
+      3: [ // 31 Aug — Udaipur Lakes & Hills
+        { kind: 'notice', icon: '🌄', title: 'Sunrise start', text: 'Depart the stay by ~6:00 AM for Bahubali Hills — the panoramic sunrise over the Aravallis is the reward for the early wake-up.' },
+        { kind: 'location', ref: 'bahubali' },
+        { kind: 'travel', from: 'bahubali', to: 'badilake', mode: 'cab' },
+        { kind: 'location', ref: 'badilake' },
+        { kind: 'travel', from: 'badilake', to: 'd3-breakfast', mode: 'cab' },
         { kind: 'meal', ref: 'd3-breakfast' },
-        { kind: 'travel', from: 'd3-breakfast', to: 'hawa', mode: 'auto' },
-        { kind: 'location', ref: 'hawa' },
-        { kind: 'travel', from: 'hawa', to: 'citypalace', mode: 'walk' },
-        { kind: 'location', ref: 'citypalace' },
-        { kind: 'travel', from: 'citypalace', to: 'jantar', mode: 'walk' },
-        { kind: 'location', ref: 'jantar' },
-        { kind: 'travel', from: 'jantar', to: 'd3-lunch', mode: 'auto' },
+        { kind: 'travel', from: 'd3-breakfast', to: 'saheliyon', mode: 'auto' },
+        { kind: 'location', ref: 'saheliyon' },
+        { kind: 'travel', from: 'saheliyon', to: 'fatehsagar', mode: 'auto' },
+        { kind: 'location', ref: 'fatehsagar' },
+        { kind: 'travel', from: 'fatehsagar', to: 'd3-lunch', mode: 'walk' },
         { kind: 'meal', ref: 'd3-lunch' },
-        { kind: 'travel', from: 'd3-lunch', to: 'albert', mode: 'auto' },
-        { kind: 'location', ref: 'albert' },
-        { kind: 'travel', from: 'albert', to: 'bapu', mode: 'auto' },
-        { kind: 'location', ref: 'bapu' },
-        { kind: 'notice', icon: '🛍️', title: 'Shopping / free time', text: '4:30–6:30 PM — browse Bapu Bazaar & Johari Bazaar for textiles, jewellery and handicrafts before dinner.' },
-        { kind: 'travel', from: 'bapu', to: 'd3-dinner', mode: 'auto' },
+        { kind: 'travel', from: 'd3-lunch', to: 'sajjangarh', mode: 'cab' },
+        { kind: 'location', ref: 'sajjangarh' },
+        { kind: 'travel', from: 'sajjangarh', to: 'doodhtalai', mode: 'cab' },
+        { kind: 'location', ref: 'doodhtalai' },
+        { kind: 'travel', from: 'doodhtalai', to: 'karnimata', mode: 'walk' },
+        { kind: 'location', ref: 'karnimata' },
+        { kind: 'travel', from: 'karnimata', to: 'hathipol', mode: 'auto' },
+        { kind: 'location', ref: 'hathipol' },
+        { kind: 'travel', from: 'hathipol', to: 'd3-dinner', mode: 'auto' },
         { kind: 'meal', ref: 'd3-dinner' },
-        { kind: 'travel', from: 'd3-dinner', to: 'stay-n1', mode: 'auto' },
-        { kind: 'notice', icon: '🧳', title: 'Collect luggage & relax', text: 'Back at Spree Hotel Jaipur ~8:15 PM — pick up your stored bags, freshen up, and unwind in the lobby before heading out around 10:00 PM.' },
-        { kind: 'travel', from: 'stay-n1', to: 'transit-departure', mode: 'cab' },
-        { kind: 'transit', ref: 'transit-departure' },
-        { kind: 'notice', icon: '⏰', title: 'Station buffer', text: 'Recommended arrival: 60–75 minutes before departure. The train leaves at 11:55 PM sharp — don\'t cut it closer than this.' },
-        { kind: 'train', ref: 'train-ret' }
+        { kind: 'travel', from: 'd3-dinner', to: 'stay-n3', mode: 'cab' },
+        { kind: 'stay', ref: 'stay-n3' }
+      ],
+      4: [ // 1 Sep — Chittorgarh day trip
+        { kind: 'meal', ref: 'd4-breakfast' },
+        { kind: 'notice', icon: '🎒', title: 'Pack a day bag', text: "Water, snacks, sunscreen and comfortable walking shoes — Chittorgarh Fort is a 700-acre hilltop complex with a lot of ground to cover on foot between monuments." },
+        { kind: 'drive', ref: 'drive-chittor-out' },
+        { kind: 'location', ref: 'chittorgarh-fort' },
+        { kind: 'travel', from: 'chittorgarh-fort', to: 'rana-kumbha-palace', mode: 'walk' },
+        { kind: 'location', ref: 'rana-kumbha-palace' },
+        { kind: 'travel', from: 'rana-kumbha-palace', to: 'vijay-stambh', mode: 'walk' },
+        { kind: 'location', ref: 'vijay-stambh' },
+        { kind: 'travel', from: 'vijay-stambh', to: 'meera-temple', mode: 'walk' },
+        { kind: 'location', ref: 'meera-temple' },
+        { kind: 'travel', from: 'meera-temple', to: 'kirti-stambh', mode: 'walk' },
+        { kind: 'location', ref: 'kirti-stambh' },
+        { kind: 'travel', from: 'kirti-stambh', to: 'd4-lunch', mode: 'cab' },
+        { kind: 'meal', ref: 'd4-lunch' },
+        { kind: 'travel', from: 'd4-lunch', to: 'padmini-palace', mode: 'cab' },
+        { kind: 'location', ref: 'padmini-palace' },
+        { kind: 'travel', from: 'padmini-palace', to: 'kalika-mata-temple', mode: 'cab' },
+        { kind: 'location', ref: 'kalika-mata-temple' },
+        { kind: 'travel', from: 'kalika-mata-temple', to: 'gaumukh-reservoir', mode: 'cab' },
+        { kind: 'location', ref: 'gaumukh-reservoir' },
+        { kind: 'notice', icon: '🕓', title: 'Head back before dark', text: 'Fort roads are unlit — aim to be back on the highway toward Udaipur by ~4:00 PM.' },
+        { kind: 'drive', ref: 'drive-chittor-back' },
+        { kind: 'notice', icon: '🧴', title: 'Quick refresh', text: 'Back at Kutumb Kesari — freshen up before heading out for a final Udaipur dinner.' },
+        { kind: 'travel', from: 'stay-n4', to: 'd4-dinner', mode: 'auto' },
+        { kind: 'meal', ref: 'd4-dinner' },
+        { kind: 'travel', from: 'd4-dinner', to: 'stay-n4', mode: 'cab' },
+        { kind: 'stay', ref: 'stay-n4' }
+      ],
+      5: [ // 2 Sep — return travel day
+        { kind: 'notice', icon: '🧳', title: 'Checkout', text: 'Check out of Kutumb Kesari this morning — four nights wrap up here before the long drive home.' },
+        { kind: 'meal', ref: 'd5-breakfast' },
+        { kind: 'notice', icon: '⛽', title: 'Long drive home', text: 'Same ~630 km route in reverse — budget the same fuel cost as the outbound leg and similar rest stops.' },
+        { kind: 'drive', ref: 'drive-ret' },
+        { kind: 'notice', icon: '🏠', title: 'Home', text: 'Arrive back at Valmiki Ashram Shala, Semarvav — trip complete!' }
       ]
     };
 
@@ -1503,7 +1664,7 @@
     const listView = document.getElementById('listView');
     const mapView = document.getElementById('mapView');
     const costView = document.getElementById('costView');
-    const dayEls = { 1: document.getElementById('day1'), 2: document.getElementById('day2'), 3: document.getElementById('day3') };
+    const dayEls = { 1: document.getElementById('day1'), 2: document.getElementById('day2'), 3: document.getElementById('day3'), 4: document.getElementById('day4'), 5: document.getElementById('day5') };
     const dayTabs = document.querySelectorAll('.day-tab');
     const navBtns = document.querySelectorAll('.nav-btn');
 
@@ -1520,7 +1681,7 @@
         </button>
       `;
     }
-    // shared markup for meal / stay / transit "kinds" — they all reuse .meal-item styling
+    // shared markup for meal / stay "kinds" — they both reuse .meal-item styling
     function mealLikeCardHtml(entry, modifierClass, dataAttr, typeLabel) {
       return `
         <button class="meal-item${modifierClass ? ' ' + modifierClass : ''}" type="button" data-${dataAttr}="${entry.id}">
@@ -1564,31 +1725,31 @@
         </div>
       `;
     }
-    function trainCardHtml(train) {
+    function driveCardHtml(drive) {
       return `
         <div class="train-card">
           <div class="train-head">
-            <span class="train-route">${train.icon} ${train.routeLabel}</span>
-            <span class="train-date">📅 ${train.date}</span>
+            <span class="train-route">${drive.icon} ${drive.routeLabel}</span>
+            <span class="train-date">📅 ${drive.date}</span>
           </div>
-          <div class="train-name">${train.number} · ${train.name}</div>
+          <div class="train-name">${drive.name}</div>
           <div class="train-times">
             <span class="t-block">
-              <span class="t-time">${train.depTime}</span>
-              <span class="t-label">${train.depLabel}</span>
+              <span class="t-time">${drive.depTime}</span>
+              <span class="t-label">${drive.depLabel}</span>
             </span>
             <span class="t-mid">
-              <span class="t-icon">🚆</span>
-              <span>${train.duration}</span>
+              <span class="t-icon">🚗</span>
+              <span>${drive.duration}</span>
             </span>
             <span class="t-block end">
-              <span class="t-time">${train.arrTime}</span>
-              <span class="t-label">${train.arrLabel}</span>
+              <span class="t-time">${drive.arrTime}</span>
+              <span class="t-label">${drive.arrLabel}</span>
             </span>
           </div>
           <div class="train-stations">
-            <button class="station-btn" type="button" data-query="${train.from.lat},${train.from.lng}">📍 ${train.from.name}</button>
-            <button class="station-btn" type="button" data-query="${train.to.lat},${train.to.lng}">📍 ${train.to.name}</button>
+            <button class="station-btn" type="button" data-query="${drive.from.lat},${drive.from.lng}">📍 ${drive.from.name}</button>
+            <button class="station-btn" type="button" data-query="${drive.to.lat},${drive.to.lng}">📍 ${drive.to.name}</button>
           </div>
         </div>
       `;
@@ -1612,15 +1773,11 @@
           const s = stayById(step.ref);
           return s ? mealLikeCardHtml(s, 'stay-item', 'stay-id', 'Stay') : '';
         }
-        if (step.kind === 'transit') {
-          const t = transitById(step.ref);
-          return t ? mealLikeCardHtml(t, 'transit-item', 'transit-id', 'Transit') : '';
-        }
         if (step.kind === 'notice') return noticeCardHtml(step);
         if (step.kind === 'travel') return travelChipHtml(step);
-        if (step.kind === 'train') {
-          const tr = trainById(step.ref);
-          return tr ? trainCardHtml(tr) : '';
+        if (step.kind === 'drive') {
+          const dr = driveById(step.ref);
+          return dr ? driveCardHtml(dr) : '';
         }
         return '';
       }).join('');
@@ -1629,6 +1786,8 @@
     renderDay(1, 'list-day1');
     renderDay(2, 'list-day2');
     renderDay(3, 'list-day3');
+    renderDay(4, 'list-day4');
+    renderDay(5, 'list-day5');
 
     // ——— map ———
     const map = L.map('map', { tap: false, zoomControl: false }).setView([26.95, 75.82], 12);
@@ -1640,12 +1799,10 @@
     const markerGroup = L.layerGroup().addTo(map);
     const mealMarkerGroup = L.layerGroup().addTo(map);
     const stayMarkerGroup = L.layerGroup().addTo(map);
-    const transitMarkerGroup = L.layerGroup().addTo(map);
     const routeGroup = L.layerGroup().addTo(map);
     let markers = {};
     let mealMarkers = {};
     let stayMarkers = {};
-    let transitMarkers = {};
 
     function numberIcon(n, active) {
       return L.divIcon({
@@ -1667,16 +1824,7 @@
 
     function stayIcon() {
       return L.divIcon({
-        html: `<div class="stay-badge">🏨</div>`,
-        className: '',
-        iconSize: [26, 26],
-        iconAnchor: [13, 13]
-      });
-    }
-
-    function transitIcon() {
-      return L.divIcon({
-        html: `<div class="transit-badge">🚉</div>`,
+        html: `<div class="stay-badge">🏡</div>`,
         className: '',
         iconSize: [26, 26],
         iconAnchor: [13, 13]
@@ -1687,12 +1835,10 @@
       markerGroup.clearLayers();
       mealMarkerGroup.clearLayers();
       stayMarkerGroup.clearLayers();
-      transitMarkerGroup.clearLayers();
       routeGroup.clearLayers();
       markers = {};
       mealMarkers = {};
       stayMarkers = {};
-      transitMarkers = {};
       const items = getLocationsByDay(dayNum);
       items.forEach((loc, idx) => {
         const marker = L.marker([loc.lat, loc.lng], { icon: numberIcon(idx + 1, loc.id === state.selectedId) }).addTo(markerGroup);
@@ -1711,20 +1857,13 @@
         marker.on('click', () => selectStay(stay, { fly: false }));
         stayMarkers[stay.id] = marker;
       });
-      const dayTransit = transit.filter(t => t.day === dayNum);
-      dayTransit.forEach(t => {
-        const marker = L.marker([t.lat, t.lng], { icon: transitIcon() }).addTo(transitMarkerGroup);
-        marker.on('click', () => selectTransit(t, { fly: false }));
-        transitMarkers[t.id] = marker;
-      });
       const coords = items.map(l => [l.lat, l.lng]);
       if (coords.length > 1) {
         L.polyline(coords, { color: '#9f7e66', weight: 3, opacity: 0.45, dashArray: '6,8' }).addTo(routeGroup);
       }
       const allCoords = coords
         .concat(dayMeals.map(m => [m.lat, m.lng]))
-        .concat(dayStays.map(s => [s.lat, s.lng]))
-        .concat(dayTransit.map(t => [t.lat, t.lng]));
+        .concat(dayStays.map(s => [s.lat, s.lng]));
       if (allCoords.length) {
         map.fitBounds(allCoords, { padding: [40, 60], maxZoom: 15 });
       }
@@ -1880,28 +2019,11 @@
       }
     }
 
-    function selectTransit(t, opts) {
-      opts = opts || {};
-      state.selectedKind = 'transit';
-      state.selectedId = t.id;
-      const shaped = { name: `${t.icon} ${t.name}`, time: t.time, desc: t.budget ? `${t.note} · ${t.budget}` : t.note, imgs: t.imgs, lat: t.lat, lng: t.lng };
-      updateDetail(shaped);
-      updateMapSheet(shaped);
-      highlightCard('transit-id', t.id);
-      if (!opts.fly) scrollListToTop();
-      const marker = transitMarkers[t.id];
-      if (marker) {
-        if (opts.fly) map.flyTo([t.lat, t.lng], 15, { duration: 0.7 });
-        else map.setView([t.lat, t.lng], Math.max(map.getZoom(), 14), { animate: false });
-      }
-    }
-
     // dispatches to the right select* by kind — used when re-selecting the current card (e.g. "View on map")
     function selectByKind(kind, id, opts) {
       if (kind === 'location') selectLocation(id, opts);
       else if (kind === 'meal') selectMeal(mealById(id), opts);
       else if (kind === 'stay') selectStay(stayById(id), opts);
-      else if (kind === 'transit') selectTransit(transitById(id), opts);
     }
 
     // the currently-selected entity, whatever kind it is — used to open the detail carousel fullscreen
@@ -1909,16 +2031,17 @@
       if (state.selectedKind === 'location') return byId(state.selectedId);
       if (state.selectedKind === 'meal') return mealById(state.selectedId);
       if (state.selectedKind === 'stay') return stayById(state.selectedId);
-      if (state.selectedKind === 'transit') return transitById(state.selectedId);
       return null;
     }
 
-    // first sightseeing stop for the day, or (on the arrival day, which has none) the arrival event
+    // first sightseeing stop for the day, or (on travel days, which have none) the stay/meal for that day
     function selectDefaultForDay(day, opts) {
       const first = getLocationsByDay(day)[0];
       if (first) { selectLocation(first.id, opts); return; }
-      const t = transit.find(x => x.day === day);
-      if (t) selectTransit(t, opts);
+      const s = stays.find(x => x.day === day);
+      if (s) { selectStay(s, opts); return; }
+      const m = meals.find(x => x.day === day);
+      if (m) selectMeal(m, opts);
     }
 
     // ——— fullscreen lightbox ———
@@ -2002,8 +2125,7 @@
     // ——— card taps (event delegation) ———
     // "kinds" that share the .meal-item markup but come from different data sets
     const cardKinds = [
-      { cls: 'stay-item', dataKey: 'stayId', byId: stayById, select: selectStay },
-      { cls: 'transit-item', dataKey: 'transitId', byId: transitById, select: selectTransit }
+      { cls: 'stay-item', dataKey: 'stayId', byId: stayById, select: selectStay }
     ];
 
     listView.addEventListener('click', function(e) {
@@ -2091,10 +2213,10 @@
     // (trains, stays, meals, locations, timelineSteps) each render — nothing
     // here is a separate hard-coded copy. Only user-entered actual costs and
     // free-form expenses (shopping/misc) are persisted, in localStorage.
-    const COST_STORAGE_KEY = 'jaipurTripCost_v1';
-    const DAY_LABEL = { 1: '28 Aug · Friday', 2: '29 Aug · Saturday', 3: '30 Aug · Sunday', 4: '31 Aug · Monday' };
-    const CATEGORY_ORDER = ['Train', 'Hotel', 'Transport', 'Food', 'Attraction', 'Shopping', 'Misc'];
-    const CATEGORY_ICON = { Train: '🚆', Hotel: '🏨', Transport: '🚕', Food: '🍛', Attraction: '🎟️', Shopping: '🛍️', Misc: '💳' };
+    const COST_STORAGE_KEY = 'udaipurTripCost_v1';
+    const DAY_LABEL = { 1: '29 Aug · Saturday', 2: '30 Aug · Sunday', 3: '31 Aug · Monday', 4: '1 Sep · Tuesday', 5: '2 Sep · Wednesday' };
+    const CATEGORY_ORDER = ['Drive', 'Hotel', 'Transport', 'Food', 'Attraction', 'Shopping', 'Misc'];
+    const CATEGORY_ICON = { Drive: '🚗', Hotel: '🏨', Transport: '🚕', Food: '🍛', Attraction: '🎟️', Shopping: '🛍️', Misc: '💳' };
 
     function loadCostState() {
       try {
@@ -2119,10 +2241,10 @@
     // build the auto-derived cost line items straight from the itinerary data pools
     function buildAutoCostLines() {
       const lines = [];
-      trains.forEach(tr => {
+      drives.forEach(dr => {
         lines.push({
-          key: `train:${tr.id}`, category: 'Train', icon: tr.icon, day: tr.day,
-          label: `${tr.routeLabel} · ${tr.number}`, sub: `${tr.date} · ${tr.depTime} → ${tr.arrTime}`,
+          key: `drive:${dr.id}`, category: 'Drive', icon: dr.icon, day: dr.day,
+          label: dr.routeLabel, sub: `${dr.date} · ${dr.depTime} → ${dr.arrTime}`,
           est: null, scale: 'flat'
         });
       });
@@ -2176,7 +2298,7 @@
     function computeCostTotals() {
       const auto = buildAutoCostLines();
       let estTotal = 0, actualLoggedTotal = 0, bestTotal = 0;
-      const catTotals = {}, dayTotals = { 1: 0, 2: 0, 3: 0, 4: 0 };
+      const catTotals = {}, dayTotals = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
       CATEGORY_ORDER.forEach(c => { catTotals[c] = 0; });
 
       auto.forEach(line => {
@@ -2263,7 +2385,7 @@
     }
 
     function renderDailyBreakdown(t) {
-      const html = [1, 2, 3, 4].map(day => {
+      const html = [1, 2, 3, 4, 5].map(day => {
         const dayLines = t.auto.filter(l => l.day === day);
         const dayExpenses = costState.expenses.filter(e => e.day === day);
         const rows = dayLines.map(costLineRowHtml).join('') + dayExpenses.map(expenseRowHtml).join('');
@@ -2428,7 +2550,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'jaipur-trip-cost-report.csv';
+      a.download = 'udaipur-trip-cost-report.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

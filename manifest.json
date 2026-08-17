@@ -1,7 +1,7 @@
 {
-  "name": "Ahmedabad ⇄ Jaipur Trip · 28–31 Aug 2026",
-  "short_name": "Jaipur Trip",
-  "description": "Personal trip planner for the 28–31 Aug 2026 Ahmedabad ↔ Jaipur trip — itinerary, map, and cost tracker.",
+  "name": "Semarvav ⇄ Udaipur + Chittorgarh Trip · 29 Aug–2 Sep 2026",
+  "short_name": "Udaipur Trip",
+  "description": "Personal trip planner for the 29 Aug–2 Sep 2026 Semarvav ↔ Udaipur + Chittorgarh trip — itinerary, map, and cost tracker.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
